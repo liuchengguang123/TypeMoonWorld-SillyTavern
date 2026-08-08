@@ -1,0 +1,2412 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>型月世界档案馆 - 根源接续 Ver. 5.4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Serif+SC:wght@400;500;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-dark-blue-start:#0a192f;
+  --bg-dark-blue-end:#132f4c;
+  --bg-secondary:rgba(17,34,64,.75);
+  --bg-glass:rgba(28,52,92,.5);
+  --border-color:#3a5d8f;
+  --text-primary:#e6f1ff;
+  --text-secondary:#a8b2d1;
+  --accent-cyan:#64ffda;
+  --accent-blue:#58a6ff;
+  --accent-gold:#f5d371;
+  --font-sans:'Orbitron',sans-serif;
+  --font-serif:'Noto Serif SC',serif;
+  --font-title:'Cinzel',serif;
+  --shadow-color:rgba(100,255,218,.15);
+  --glow-color-blue:rgba(88,166,255,.8);
+  --glow-color-cyan:rgba(100,255,218,.7);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-serif);
+  background-color:var(--bg-dark-blue-start);
+  background-image:linear-gradient(135deg,var(--bg-dark-blue-start),var(--bg-dark-blue-end));
+  color:var(--text-primary);
+  line-height:1.8;
+  overflow-x:hidden;
+}
+#particles-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2}
+#loader-overlay{position:fixed;inset:0;z-index:10000;background-color:var(--bg-dark-blue-start);display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity 1.2s ease-out .2s, visibility 1.2s .2s;visibility:visible;}
+#loader-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-stars{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.loader-stars .layer{position:absolute;inset:-6vh -6vw;background:radial-gradient(1px 1px at 8% 18%, rgba(168,178,209,.9) 99%, transparent 100%),radial-gradient(1px 1px at 22% 76%, rgba(168,178,209,.75) 99%, transparent 100%),radial-gradient(1px 1px at 41% 12%, rgba(168,178,209,.8) 99%, transparent 100%),radial-gradient(1px 1px at 63% 44%, rgba(168,178,209,.7) 99%, transparent 100%),radial-gradient(1px 1px at 85% 28%, rgba(168,178,209,.8) 99%, transparent 100%),radial-gradient(1px 1px at 12% 55%, rgba(168,178,209,.6) 99%, transparent 100%),radial-gradient(1px 1px at 74% 82%, rgba(168,178,209,.65) 99%, transparent 100%),radial-gradient(1px 1px at 94% 64%, rgba(168,178,209,.75) 99%, transparent 100%);animation: star-pan 80s linear infinite, twinkle 3.2s ease-in-out infinite alternate;filter: drop-shadow(0 0 2px rgba(168,178,209,.5));}
+.loader-stars .layer.l2{animation-duration:110s;opacity:.6}
+.loader-stars .layer.l3{animation-duration:140s;opacity:.45}
+@keyframes star-pan{from{transform:translateX(0)}to{transform:translateX(-6vw)}}
+@keyframes twinkle{0%,100%{opacity:.6}50%{opacity:1}}
+.magic-circle-loader{width:250px;height:250px;position:relative;margin-bottom:1.2rem}
+.magic-circle-loader svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
+.drawable-path{stroke-width:2;stroke:var(--accent-blue);fill:none;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000;opacity:0}
+@keyframes draw{0%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes pulse-glow{0%,100%{filter:drop-shadow(0 0 3px var(--glow-color-blue));opacity:.75}50%{filter:drop-shadow(0 0 10px var(--glow-color-blue));opacity:1}}
+@keyframes rotateCW{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+@keyframes rotateCCW{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+.spin-ready #hex-group{animation:rotateCW 18s linear infinite;transform-origin:100px 100px}
+.spin-ready #rune-group{animation:rotateCCW 26s linear infinite;transform-origin:100px 100px}
+#triangle1{animation:draw 2s 0s ease-out forwards, pulse-glow 4s 2s infinite ease-in-out}
+#triangle2{animation:draw 2s 2s ease-out forwards, pulse-glow 4s 4s infinite ease-in-out}
+#outer-circle{animation:draw 2s 4s ease-out forwards, pulse-glow 4s 6s infinite ease-in-out}
+#inner-ring.drawable-path{animation:draw 2s 4.4s ease-out forwards, pulse-glow 4s 6.4s infinite ease-in-out}
+#rune-path.drawable-path{animation:draw 2s 5.2s ease-out forwards, pulse-glow 4s 7.2s infinite ease-in-out}
+.complex-detail{animation:draw 2s 6s ease-out forwards, pulse-glow 4s 8s infinite ease-in-out}
+#runes{opacity:0;font-size:11px;letter-spacing:3px;font-family:'Cinzel',var(--font-sans),serif;fill:var(--text-primary);filter:drop-shadow(0 0 4px rgba(88,166,255,.6))}
+@keyframes runeFade{to{opacity:1}}
+.runes-ready #runes{animation:runeFade .8s ease forwards .2s}
+.loader-text{font-family:var(--font-sans);font-size:1.5rem;letter-spacing:2px;text-shadow:0 0 5px var(--accent-gold);margin-bottom:1rem;text-align:center;}
+#loader-status-text{font-family:var(--font-serif);color:var(--text-secondary);margin-top:1rem;height:2em;font-style:italic;opacity:0}
+#loader-status-text.visible{animation:text-fade 1.2s ease-in-out}
+.progress-bar-container{width:250px;height:8px;background-color:rgba(58,93,143,.5);border-radius:4px;overflow:hidden}
+#progress-bar{width:0%;height:100%;background-color:var(--accent-cyan);border-radius:4px;transition:width .1s linear}
+#progress-percent{font-family:var(--font-sans);color:var(--text-secondary);margin-top:.5rem}
+@keyframes text-fade{0%,100%{opacity:0;transform:translateY(10px)}20%,80%{opacity:1;transform:translateY(0)}}
+#loader-skip-btn{position:absolute;right:22px;bottom:22px;z-index:10001;padding:.45rem .8rem;border:1px solid var(--accent-cyan);background:rgba(28,52,92,.55);color:var(--accent-cyan);border-radius:8px;font-family:var(--font-sans);cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s, transform .2s;}
+#loader-skip-btn:hover{background:rgba(100,255,218,.18);transform:translateY(-1px)}
+#bgm-btn{position:fixed;left:16px;bottom:16px;z-index:10005;padding:.5rem .7rem;border:1px solid rgba(100,255,218,.45);background:rgba(28,52,92,.55);color:#64ffda;border-radius:10px;font-family:var(--font-sans);cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(0,0,0,.25);}
+#app-shell{max-width:1300px;margin:30px auto 80px;padding:0 15px}
+#horizontal-nav-container {
+    position: sticky;
+    top: 15px;
+    z-index: 800;
+    background: rgba(10, 25, 47, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    position: relative;
+}
+#horizontal-nav-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 50px;
+    background: linear-gradient(to left, rgba(10, 25, 47, 1) 20%, transparent);
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+#horizontal-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 20px;
+    gap: 1rem;
+    scrollbar-width: none; 
+    cursor: grab;
+}
+#horizontal-nav.active-drag { cursor: grabbing; }
+#horizontal-nav::-webkit-scrollbar { display: none; } 
+#horizontal-nav .nav-btn {
+    flex-shrink: 0;
+    padding: .5rem 1rem;
+    border: 1px solid var(--border-color);
+    background: rgba(28, 52, 92, 0.6);
+    color: var(--text-secondary);
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all .2s ease;
+    white-space: nowrap;
+}
+#horizontal-nav .nav-btn:hover {
+    background: rgba(88, 166, 255, 0.2);
+    border-color: var(--accent-blue);
+    color: var(--text-primary);
+}
+#horizontal-nav .nav-btn.active {
+    background: rgba(100, 255, 218, 0.12);
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    box-shadow: 0 0 8px var(--shadow-color);
+}
+.tm-section{display:none}
+.tm-section.active{display:block;animation:tmFade .4s ease-out}
+@keyframes tmFade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.card{
+  background:var(--bg-secondary);
+  border:1px solid transparent;
+  border-image:linear-gradient(145deg, var(--border-color) 0%, rgba(100, 255, 218, 0.25) 100%) 1;
+  border-radius:16px;
+  padding:1.5rem;
+  margin-bottom:2rem;
+  box-shadow:0 12px 35px rgba(0,0,0,.3);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 45px rgba(0,0,0,.35), 0 0 20px var(--shadow-color);}
+.card-title{
+  font-size:1.8rem;
+  margin-bottom:1.5rem;
+  padding-bottom:1rem;
+  font-family:var(--font-title);
+  font-weight:700;
+  color:var(--accent-gold);
+  border-bottom:1px solid;
+  border-image:linear-gradient(to right, var(--accent-gold), transparent 40%) 1;
+  letter-spacing:1.5px;
+  text-shadow: 0 0 10px rgba(245, 211, 113, 0.4);
+}
+.card ul{ list-style:none; padding-left:0; }
+.card li{ position:relative; padding-left:1.8rem; margin-bottom:1rem; font-size:1.05rem; }
+.card li::before{
+  content:'◆';
+  position:absolute;
+  left:0;
+  top:2px;
+  color:var(--accent-cyan);
+  font-size:1rem;
+  text-shadow:0 0 6px var(--glow-color-cyan);
+}
+.big-field{min-height:200px;border:1px dashed var(--border-color);border-radius:10px;padding:1.5rem;background:rgba(10,25,47,.45);font-size:1.1rem;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);}
+.badge{display:inline-block;padding:.25rem .8rem;border:1px solid var(--accent-blue);border-radius:999px;color:var(--accent-blue);font-family:var(--font-sans);font-size:.8rem;margin-left:.5rem;vertical-align:middle;}
+.keyword{color:var(--accent-cyan);font-weight:bold;font-family:var(--font-sans);display:block;margin-top:1.2rem;margin-bottom:.5rem;}
+.btn{padding:.6rem 1.2rem;border:1px solid var(--border-color);background:rgba(28,52,92,.55);color:var(--text-secondary);border-radius:10px;cursor:pointer;font-family:var(--font-sans);font-size:0.9rem;transition:all .2s ease;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);}
+.btn:hover{color:var(--accent-cyan);border-color:var(--accent-cyan);background:var(--shadow-color);transform:translateY(-2px);box-shadow:0 4px 15px var(--shadow-color);}
+.btn.primary{color:var(--accent-cyan);border-color:var(--accent-cyan);background:rgba(100,255,218,.1);}
+.btn.primary:hover{background:rgba(100,255,218,.2);box-shadow:0 4px 20px var(--shadow-color);}
+.accordion-container { display: flex; flex-direction: column; gap: 1rem; }
+.accordion-item { border: 1px solid var(--border-color); border-radius: 10px; background: rgba(10,25,47,.55); overflow: hidden; }
+.accordion-trigger {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background .3s;
+}
+.accordion-trigger:hover { background: rgba(88,166,255,0.1); }
+.accordion-trigger::after {
+    content: '+';
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+    color: var(--accent-blue);
+    transition: transform .3s ease-out;
+}
+.accordion-item.active .accordion-trigger::after { transform: rotate(45deg); }
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .5s ease-in-out, padding .5s ease-in-out;
+}
+.accordion-content .content-inner { padding: 0 1.5rem 1.5rem; border-top: 1px solid var(--border-color); }
+.accordion-content p { margin: 1rem 0 0; color: var(--text-secondary); }
+.accordion-content p b { color: var(--text-primary); }
+#char-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:1.5rem;max-height:80vh;overflow-y:auto;padding:4px 1rem 4px 4px;}
+#char-grid::-webkit-scrollbar{width:8px;}
+#char-grid::-webkit-scrollbar-track{background:rgba(10,25,47,.5);}
+#char-grid::-webkit-scrollbar-thumb{background:var(--border-color);border-radius:4px;}
+#char-grid::-webkit-scrollbar-thumb:hover{background:var(--accent-blue);}
+.char-item{background:rgba(10,25,47,.55);border:1px solid var(--border-color);border-radius:10px;padding:1.5rem;display:flex;flex-direction:column;gap:1rem;align-items:center; cursor: pointer; transition: all .2s ease;}
+.char-item:hover { transform: translateY(-4px); border-color: var(--accent-blue); }
+.char-item-img{width:100%;padding-top: 56.25%;position:relative;background:rgba(58,93,143,.35);border:1px dashed var(--border-color);border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:1rem;overflow:hidden;}
+.char-item-img img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;} 
+.char-item-img span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;}
+.char-item-name{width:100%;padding:10px 12px;background:rgba(0,0,0,.25);border:1px solid var(--border-color);color:var(--text-primary);border-radius:8px;font-family:var(--font-serif);text-align:center;}
+#timeline-grid, #servant-timeline-grid { display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1.5rem; }
+.timeline-card{border:1px solid var(--border-color);border-radius:12px;background:rgba(10,25,47,.55);padding:1.5rem;transition:all .3s ease;cursor:pointer;}
+.timeline-card:hover{transform:translateY(-5px);border-color:var(--accent-blue);box-shadow:0 5px 20px rgba(88,166,255,.2);}
+.timeline-card h4{font-size:1.3rem;color:var(--text-primary);display:block;margin-bottom:.5rem; font-family: var(--font-title);}
+.timeline-card p{color:var(--text-secondary);margin:0; font-size: 0.95rem; user-select:none;}
+#custom-timeline-entry {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(10, 25, 47, .7);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-family: var(--font-serif);
+    transition: border-color .3s, box-shadow .3s;
+    resize: none;
+    overflow-y: hidden;
+    margin-bottom: 1rem;
+}
+#custom-timeline-entry:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 10px var(--shadow-color);
+}
+.pick-row{display:flex;align-items:center;gap:10px;margin-top:1rem;}
+.pick{appearance:none;width:20px;height:20px;border:2px solid var(--accent-blue);border-radius:50%;position:relative;cursor:pointer;transition:border-color .2s ease;}
+.pick::before{content:'';display:block;width:10px;height:10px;border-radius:50%;background:var(--accent-cyan);position:absolute;top:50%;left:50%;transform:translate(-50%, -50%) scale(0);transition:transform .2s ease-in-out;}
+.pick:checked{border-color:var(--accent-cyan);}
+.pick:checked::before{transform:translate(-50%, -50%) scale(1);}
+.pick-row label{cursor:pointer;user-select:none;transition:color .2s ease;}
+input[type="radio"].pick:checked + label{color:var(--accent-cyan);}
+#roll-toolbar, #servant-skill-toolbar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:1.5rem;}
+#roll-toolbar span, #servant-skill-toolbar span{color:var(--text-secondary);font-family:var(--font-sans);}
+#roll-grid, #servant-skill-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+  gap:1.5rem;
+  margin-top:1.5rem;
+}
+.roll-card{
+  border:1px solid var(--border-color);
+  border-radius:12px;
+  background:rgba(10,25,47,.55);
+  padding:1.5rem;
+  cursor:pointer;
+  user-select:none;
+  transition:all .2s ease;
+  position:relative;
+}
+.roll-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--accent-blue);
+}
+.roll-card.active{
+  border-color:var(--accent-cyan);
+  box-shadow:0 0 15px var(--shadow-color);
+}
+.roll-card-title{
+  color:var(--accent-cyan);
+  font-family:var(--font-sans);
+  font-weight:bold;
+  font-size:1.1rem;
+  margin-bottom:0.8rem;
+  padding-bottom:0.8rem;
+  border-bottom:1px solid var(--border-color);
+}
+.roll-card-desc{
+  color:var(--text-secondary);
+  font-size:0.95rem;
+  line-height:1.7;
+}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1.5rem;}
+.form-field{display:flex;flex-direction:column;gap:0.5rem;}
+.form-field label{font-family:var(--font-sans);color:var(--text-secondary);font-size:0.9rem;letter-spacing:0.5px;text-transform:uppercase;opacity:.8;}
+.form-field input, .form-field textarea, .form-field select, .form-field .btn{width:100%;}
+.form-field input, .form-field textarea, .form-field select{padding:12px 15px;background:rgba(10,25,47,.7);border:1px solid var(--border-color);border-radius:8px;color:var(--text-primary);font-size:1rem;font-family:var(--font-serif);transition:border-color .3s, box-shadow .3s;}
+.form-field textarea { 
+    resize: vertical; 
+    overflow-y: auto; 
+    min-height: 100px;
+}
+.form-field input:focus, .form-field textarea:focus, .form-field select:focus{outline:none;border-color:var(--accent-cyan);box-shadow:0 0 10px var(--shadow-color);}
+.form-field select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23a8b2d1' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708 .708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; }
+.form-field.full-width{grid-column:1 / -1;}
+#profile-merge, #servant-profile-merge {white-space:pre-wrap;background:rgba(0,0,0,.25);border:1px dashed var(--border-color);border-radius:10px;padding:1.5rem;min-height:200px;font-family:monospace;letter-spacing:.5px;}
+#profile-actions, #servant-profile-actions {display:flex;gap:1rem;margin-top:1.5rem;}
+#changelog{height:300px;overflow:auto;background:rgba(10,25,47,.5);border:1px solid var(--border-color);border-radius:10px;padding:1rem;line-height:1.9;}
+#changelog:focus{outline:none;border-color:var(--accent-blue);box-shadow:0 0 10px rgba(88,166,255,.2);}
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: rgba(10, 25, 47, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    animation: tmFade .3s ease-out;
+}
+.modal-content {
+    background: var(--bg-dark-blue-end);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+.modal-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+.modal-title {
+    font-family: var(--font-title);
+    color: var(--accent-gold);
+    font-size: 1.5rem;
+}
+.modal-close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+    transition: color .2s, transform .2s;
+}
+.modal-close-btn:hover { color: var(--accent-cyan); transform: rotate(90deg); }
+.modal-body {
+    padding: 1.5rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.modal-body .form-field textarea {
+    min-height: 200px;
+    resize: vertical;
+    overflow-y: auto; 
+}
+.param-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+.np-group {
+    border-left: 3px solid var(--border-color);
+    padding-left: 1.5rem;
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+</style>
+<link rel="stylesheet" href="./frontend-overrides.css">
+</head>
+<body>
+<canvas id="particles-canvas"></canvas>
+<div id="loader-overlay">
+  <div class="loader-stars" aria-hidden="true"><div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div></div>
+  <div class="loader-text">TypeMoon World Loading……</div>
+  <div class="magic-circle-loader" id="magic-circle">
+    <svg viewBox="-10 -10 220 220"><path id="triangle1" class="drawable-path" d="M 100,0 L 186.6,150 L 13.4,150 Z"/><path id="triangle2" class="drawable-path" d="M 100,200 L 13.4,50 L 186.6,50 Z"/><circle id="outer-circle" class="drawable-path" cx="100" cy="100" r="100"/><circle id="inner-ring" class="drawable-path" cx="100" cy="100" r="78"/><g id="hex-group"><path id="hexagon" class="drawable-path" d="M100,45 L150,73 L150,127 L100,155 L50,127 L50,73 Z"/></g><defs><path id="rune-path" class="drawable-path" d="M100,100 m -88,0 a 88,88 0 1,1 176,0 a 88,88 0 1,1 -176,0"/></defs><g id="rune-group"><text id="runes"><textPath id="runeTextPath" href="#rune-path" startOffset="0"></textPath></text></g><g class="complex-details"><circle class="drawable-path complex-detail" cx="100" cy="100" r="40"/><path class="drawable-path complex-detail" d=" M 100,0 L 100,40 M 100,200 L 100,160 M 13.4,50 L 46.7,70 M 186.6,50 L 153.3,70 M 13.4,150 L 46.7,130 M 186.6,150 L 153.3,130 "/></g></svg>
+  </div>
+  <div class="progress-bar-container"><div id="progress-bar"></div></div>
+  <div id="loader-status-text">Initializing...</div>
+  <div id="progress-percent">0%</div>
+  <button id="loader-skip-btn" type="button">跳过加载</button>
+</div>
+<button id="bgm-btn" title="音乐开关" aria-label="音乐开关">♪ BGM</button>
+<audio id="bgm" src="./assets/fate.mp3" preload="auto" loop></audio>
+<main id="app-shell">
+  <div id="horizontal-nav-container">
+      <div id="horizontal-nav" role="menu" aria-label="主导航">
+        <button class="nav-btn active" data-target="home">首页</button>
+        <button class="nav-btn" data-target="worldview">世界观</button>
+        <button class="nav-btn" data-target="magus-timeline">魔术师故事线</button>
+        <button class="nav-btn" data-target="servant-timeline">英灵切入点</button>
+        <button class="nav-btn" data-target="characters">NPC档案</button>
+        <button class="nav-btn" data-target="roll">天赋抽取</button>
+        <button class="nav-btn" data-target="profile">魔术师登录</button>
+        <button class="nav-btn" data-target="servant-profile">英灵登录</button>
+        <button class="nav-btn" data-target="log">更新日志</button>
+      </div>
+  </div>
+  <section id="home" class="tm-section active">
+    <div class="card">
+      <h3 class="card-title">TypeMoon 根源续接 <span class="badge">Ver 5.4</span></h3>
+      <div class="big-field">欢迎来到型月世界。在此，你将构建属于自己的魔术师身份，选择你的起点，并踏入这个充满神秘与奇迹的世界。理论上你可以进行你想要的型月世界的所有内容，但是我没做的时间线，只能由Ai自行发挥，为了不破坏代入感不建议游玩还没加载的世界，后续会持续更新，敬请期待！</div>
+    </div>
+    <div class="card">
+      <h3 class="card-title">已加载的世界内容</h3>
+      <ul>
+        <li><b>月姬 (Tsukihime)</b> - 都市奇谭与吸血谱系，重构的现代神话。</li>
+        <li><b>Fate Zero</b> - 围绕圣杯的魔术师与英灵之战，第四次圣杯战争</li>
+        <li><b>Fate Stay Night</b> - 围绕圣杯的魔术师与英灵之战，第五次圣杯战争</li>
+         <li><b>空之境界 (Kara no Kyoukai)</b> - 围绕“直死之魔眼”展开的都市怪谈系列。</li>
+        <li><b>魔法使之夜 (Mahoutsukai no Yoru)</b> - 存于现代的两位魔女与一个少年的故事。</li>
+        <li><b>Fate/Grand Order (FGO)  第一部 人理奠基修复 主线</li>
+        <li><b>Fate/Grand Order (FGO)  第二部 异闻带宇宙 主线</li>
+        <li><b>Fate/Apocrypha-为了争夺图利法斯的大圣杯，十四骑英灵混战</li>
+        <li><b>Fate/kaleid liner 魔法少女☆伊莉雅第一季到第四季内容包括雪下誓言等剧场版</li>
+        <li><b>Fate/Prototype 苍银的碎片-第一次东京圣杯战争，Fate原典</li>
+        <li><b>Fate/Prototype -第二次东京圣杯战争 Fate原典</li>
+       <li><b>君主·埃尔梅罗二世事件簿 (Lord El-Melloi II's Case Files)（截止第⑩卷）</li>
+       <li><b>Fate/Grand Order (FGO)  亚种特异点 Epic of Remnant1-4</li>
+       <li><b>Fate/Grand Order (FGO)  Ordeal Call 奏章 I - III </li>
+       <li><b>Fate/Grand Order 终章</li>
+       <li><b>Fate/EXTRA</li>
+       <li><b>Fate/EXTRA CCC</li>
+       <li><b>Fate/EXTRA Last Encore</li>
+       <li><b>魔法使之夜/隈乃温泉杀人事件</li>
+       <li><b>Fate/strange Fake/命运奇异赝作</li>
+     <li><b>Fate/hollow ataraxia REMASTERED</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 class="card-title">待载入项目</h3>
+      <p class="keyword">动画/漫画</p>
+      <ul>
+        <li><b>君主·埃尔梅罗二世的冒险</li>
+      </ul>
+      <p class="keyword">游戏</p>
+      <ul>
+         <li><b>Fate/Grand Order (FGO) 部分活动特异点（正在更新ing）</li>
+        <li><b>Fate/Grand Order 奏章IV 人类裁决法庭 三位一体·梅塔特洛努斯</li>
+      </ul>
+    </div>
+<div class="card">
+  <h3 class="card-title">作者其他作品</h3>
+  <ul>
+<li><a>无尽地平线</a></li>
+<li><a>型月小世界</a></li>
+    <li><a>火影大世界</a></li>
+    <li><a>海贼王大世界</a></li>
+    <li><a>死神大世界</a></li>
+    <li><a>深度模拟大世界</a></li>
+    <li><a>妖尾大世界</a></li>
+  </ul>
+</div>
+  </section>
+  <section id="worldview" class="tm-section">
+      <div class="card">
+        <h3 class="card-title">基本结构</h3>
+        <ul>
+          <li><b>根源之涡 (Akasha)</b>：位于世界外侧，记录着宇宙万象的起始与终结。是所有魔术师的最终追求，到达根源意味着全知全能。</li>
+          <li><b>抑制力 (Counter Force)</b>：世界的安全装置，分为两个部分：
+            <ul>
+              <li><b>盖亚 (Gaia)</b>：地球的意志，旨在延长星球自身的寿命。当星球面临巨大威胁（如人类过度破坏环境、强大的外来者）时启动。其尖兵包括真祖、神兽等。</li>
+              <li><b>阿赖耶 (Alaya)</b>：人类集体无意识的求生欲，旨在回避“人类的灭亡”。当人类整体面临毁灭危机时启动，会派出被称为“守护者”（Counter Guardian）的特工来排除威胁，通常是抹消引发危机的根源。英灵卫宫就是一个典型的例子。</li>
+            </ul>
+          </li>
+          <li><b>人理 (Human Order)</b>：指人类文明从古至今的发展历史。在FGO中，“人理烧却”和“人理编纂”是核心概念，指的是这条历史主干被破坏或被其他可能性取代。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 class="card-title">核心概念详解</h3>
+        <div class="accordion-container">
+          <div class="accordion-item"><button class="accordion-trigger">神代 vs 现代</button><div class="accordion-content"><div class="content-inner"><p><b>神代 (Age of Gods)</b> 是指神明与幻想种依然行走于大地的时代。在这个时代，世界的“物理法则”尚未完全固定，神秘（Mystery）随处可见，魔术的威力也远超现代。随着人类文明发展，神明逐渐离开世界，神代宣告结束。</p><p><b>现代 (Age of Man)</b> 是神代结束后的时代，以科学为尊，物理法则已经稳定。神秘不断衰退、稀薄化，魔术师的力量也随之减弱。现代魔术师研究的大多是“重现神代奇迹”的技术。</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger">魔法 vs 魔术</button><div class="accordion-content"><div class="content-inner"><p><b>魔术 (Magecraft)</b> 是“人为”的技术，它能实现“以当代的科技水平虽然能够实现，但需要花费大量时间和资源”的事情。例如，凭空生火，科技可以通过钻木等方式实现，而魔术师可以瞬间完成。</p><p><b>魔法 (Magic / True Magic)</b> 则是“奇迹”的代名词。它能实现“在当前时代，无论花费多少时间和资源都绝对无法实现”的事情。魔法是通往根源的道路，目前公认有五大魔法，其使用者被称为“魔法使”。例如，第二法“平行世界干涉”和第三法“灵魂物质化”。</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger">起源 (Origin)</button><div class="accordion-content"><div class="content-inner"><p><b>起源</b>是驱动存在“应有状态”的源头方向性，在轮回转生中被刻入灵魂。它决定了一个人最本质的冲动和才能。例如，卫宫切嗣的起源是“切断”与“结合”，这使他在使用相关魔术时有极高天赋，但也让他的人生充满了分离与重组的悲剧。觉醒起源的魔术师会成为该概念的体现，行为和思考都会被起源所束缚。</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger">魔术回路 (Magic Circuits)</button><div class="accordion-content"><div class="content-inner"><p><b>魔术回路</b>是魔术师体内用于生成和传导魔力（Od）的拟似神经。它并非与生俱来的器官，而是通过魔术刻印或遗传获得。回路的性能由“数量”和“质量”决定。数量多意味着可以同时处理更复杂的术式或输出更多魔力，而质量高则意味着魔力生成的效率和纯度更高。</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger">世界里侧 vs 外侧</button><div class="accordion-content"><div class="content-inner"><p><b>世界里侧 (Reverse Side of the World)</b> 是与我们所处的“表侧”（现代社会）相对的世界的另一层。随着神代结束，大部分幻想种和高浓度的神秘都转移到了里侧。它并非异次元，而是地球的一部分，只是被一层“世界之壁”隔开。阿瓦隆（Avalon）就位于里侧。</p><p><b>世界外侧 (Outside the World)</b> 是指宇宙之外、常规概念无法触及的虚空。根源之涡位于此处。同时，这里也栖息着许多被称为“外神”的旧日支配者式存在，如阿比盖尔·威廉姆斯召唤的“降临者”。</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger">英灵之座 (Throne of Heroes)</button><div class="accordion-content"><div class="content-inner"><p><b>英灵之座</b>是一个位于时间轴之外的记录盘，储存着所有升格为“英灵”的人类英雄或神明的情报。英灵是超越人类的存在，其本体就位于英灵之座。圣杯战争中召唤的“从者”（Servant）只是英灵本体的一个分身或侧面，是根据不同职阶容器下载到现世的复制品。</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger">固有结界 (Reality Marble)</button><div class="accordion-content"><div class="content-inner"><p><b>固有结界</b>是将自己的心象世界侵蚀现实世界，从而创造出异界的高阶魔术。它是最接近魔法的魔术之一。每个固有结界都反映了使用者的内心本质。例如，卫宫士郎的“无限剑制”（Unlimited Blade Works）就是其“为剑而生”的内心世界的具现化。展开固有结界会受到世界的修正，因此无法长时间维持。</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger">宝具 (Noble Phantasm)</button><div class="accordion-content"><div class="content-inner"><p><b>宝具</b>是英灵生前英雄传说的结晶，是其象征性的武装或能力。宝具的形式多种多样，可以是武器（如Excalibur）、技能（如Gae Bolg的因果逆转）、概念（如God Hand的十二试炼）甚至是固有结界。解放宝具的真名需要消耗巨大魔力，但能发挥出决定战局的威力。</p></div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">实力划分 (参考)</h3>
+        <div class="accordion-container">
+            <div class="accordion-item">
+                <button class="accordion-trigger">T0: 根源之涡 (Vortex of the Root)</button>
+                <div class="accordion-content"><div class="content-inner"><p><b>宇宙法则与终极真理</b></p><p>此层级为世界的“理”本身，无法被常规手段干涉。</p></div></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-trigger">T1: 星之抑止 (Stellar Deterrent)</button>
+                <div class="accordion-content"><div class="content-inner"><p><b>行星级灾厄与对抗者</b></p><p>此层级拥有毁灭地表文明、改写行星法则或与之对抗的能力。</p></div></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-trigger">T2: 神代之巅 (Apex of the Age of Gods)</button>
+                <div class="accordion-content"><div class="content-inner"><p><b>神灵级与破格概念</b></p><p>此层级具备神域级别的力量，或拥有绝对性的概念能力。</p></div></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-trigger">T3: 英灵之冠 (Crown of Heroic Spirits)</button>
+                <div class="accordion-content"><div class="content-inner"><p><b>顶级从者与人类顶点</b></p><p>此层级代表了英灵中的顶点战力，或达到了人类领域极限的战斗者。</p></div></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-trigger">T4: 魔术之基 (Foundation of Magecraft)</button>
+                <div class="accordion-content"><div class="content-inner"><p><b>一流从者与顶尖专家</b></p><p>此层级是圣杯战争中的中坚力量，或是在特定领域达到顶点的专家。</p></div></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-trigger">T5: 凡人之杰 (Pinnacle of Mortals)</button>
+                <div class="accordion-content"><div class="content-inner"><p><b>标准从者与优秀魔术师</b></p><p>此层级是构成圣杯战争主体的标准战力，或是在魔术师社会中被认可的精英。</p></div></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-trigger">T6: 代理之位 (Seat of the Proxy)</button>
+                <div class="accordion-content"><div class="content-inner"><p><b>入门级战力</b></p><p>此层级通常是圣杯战争中的弱势方，或是普通的魔术师。</p></div></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-trigger">T7: 无铭之辈 (The Unsung)</button>
+                <div class="accordion-content"><div class="content-inner"><p><b>神秘世界的边缘</b></p><p>此层级不具备直接参与神秘侧战斗的能力。</p></div></div>
+            </div>
+        </div>
+      </div>
+  </section>
+  <section id="magus-timeline" class="tm-section">
+      <div class="card">
+        <h3 class="card-title">魔术师故事线（选择将写入档案）</h3>
+        <div id="timeline-grid">
+<div class="timeline-card" onclick="document.getElementById('pick-fsf-snowfield').click()">
+    <h4>Fate/strange Fake </h4>
+    <p>美国内华达州，雪原市（Snowfield）。你原本只是意外来到这座城市，却突兀地被这里正在暗中运转的“伪圣杯系统”选中，手背上浮现出了滚烫的令咒。此时的雪原市正处于极度的震撼与动荡之中——就在刚刚，黄金的英雄王吉尔伽美什与他的挚友恩奇都完成了那场惊天动地的“打招呼”，恐怖的轰鸣声中，远处的溪谷被极其夸张的能量直接轰出了一个巨大的陨石坑。在这场完全脱离常识的疯狂乱战中，系统早已极度扭曲，其实它已经悄然允许你召唤出“任意职阶”的第七位伪英灵（尽管刚刚入局的你对此一无所知）。望着远方冲天而起的烟尘与魔力残渣，你的内心久久不能平静。</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="entry-world" id="pick-fsf-snowfield" value="Fate/strange Fake">
+        <label for="pick-fsf-snowfield">选择该世界</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-fha').click()">
+    <h4>Fate/hollow ataraxia REMASTERED</h4>
+    <p>第五次圣杯战争结束后的半年，冬木市。作为意外踏入这座城市的魔术师，你目睹了绝不可能发生的奇迹——本该在战争中拼死厮杀的御主与从者们，此刻正和睦地过着喧闹又和平的日常。这里简直就像是一个汇聚了所有可能性的“大团圆”舞台。然而，在这过于完美的喜剧白昼之下，每当夜幕降临，空无一人的街道上却弥漫着令人毛骨悚然的杀气与陌生的死斗气息。这究竟是圣杯战争未平息的余波，还是一场奇迹般的恩赐？</p>
+    <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-fha" value="Fate/hollow ataraxia"><label for="pick-fha">选择该世界</label></div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-extra').click()">
+    <h4>Fate/EXTRA 月之圣杯战争</h4>
+    <p>A.D. 2030年，灵子虚构世界SE.RA.PH。地表的魔力已经枯竭，魔术师衰退为“灵子黑客”。你在私立月海原学园的虚假日常中苏醒，察觉到了世界的违和感与即将到来的清洗。为了生存，你必须在预选赛中胜出，并作为128名御主之一，投身于那场败者即会被物理删除的残酷淘汰赛。目标是月球的中枢，能实现一切愿望的神之眼。</p>
+    <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-extra" value="Fate/EXTRA"><label for="pick-extra">选择该世界</label></div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-extra-ccc').click()">
+    <h4>Fate/EXTRA CCC</h4>
+    <p>A.D. 2030年，月之背侧（Far Side of the Moon）。常规的圣杯战争被突如其来的异变强行中断，你被未知的黑影吞噬，于破败的旧校舍中苏醒。这里是被系统废弃的虚数垃圾场，是不受任何规则束缚的法外之地。为了逃离，你必须深入由高级AI“BB”构筑的“樱之迷宫”，剥开少女们化作迷宫屏障的心理创伤与隐秘情欲（SG）。这不再是为了争夺万能许愿机的淘汰赛，而是一场溺水于极端爱意与疯狂深渊的精神深潜。</p>
+    <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-extra-ccc" value="Fate/EXTRA CCC"><label for="pick-extra-ccc">选择该世界</label></div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-extra-le').click()">
+    <h4>Fate/EXTRA Last Encore</h4>
+    <p>A.D. 3020年，废弃的SE.RA.PH。那是距今一千年前的败北所带来的恶果。圣杯战争已经终结，人类在名为“和平”的停滞中缓慢腐烂。你从尸体堆积的边狱中爬起，作为汇聚了无数败者怨念的“死相（Dead Face）”觉醒。心中只有焚烧一切的憎恨，你发誓要攀登那座名为“炽天覆七重圆环”的高塔，击碎这虚假的乐园。</p>
+    <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-extra-le" value="Fate/EXTRA Last Encore"><label for="pick-extra-le">选择该世界</label></div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-adra').click()">
+            <h4>剥离城阿德拉</h4>
+            <p>2003年夏末。时钟塔的气氛一如既往，你的老朋友，现代魔术科的君主埃尔梅罗二世，正为一份突如其来的遗产继承问题头疼不已——一座以“剥离神秘”而闻名的阿德拉城堡。你正好来拜访他，听他抱怨这桩怪事，看着他那张不情愿却又无法置之不理的脸，看来你又得陪他走一趟这趟浑水了。</p>
+            <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-adra" value="剥离城阿德拉"><label for="pick-adra">选择该事件</label></div>
+        </div>
+        <div class="timeline-card" onclick="document.getElementById('pick-iselma').click()">
+            <h4>双貌塔伊泽尔玛</h4>
+            <p>2003年秋季。时钟塔的派阀斗争暗流涌动。埃尔梅罗二世的义妹莱妮丝收到民主主义派阀的邀请，前往湖区的双貌塔伊泽尔玛参加社交宴会，并打算带上内弟子格蕾作为护卫。你在和二世聊天时，他正为此事忧心忡忡，担心格蕾卷入复杂的魔术师政治。看着老友紧锁的眉头，你觉得也许该陪他们走一趟，看看这所谓的双貌塔究竟有何名堂。</p>
+            <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-iselma" value="双貌塔伊泽尔玛"><label for="pick-iselma">选择该事件</label></div>
+        </div>
+        <div class="timeline-card" onclick="document.getElementById('pick-rail').click()">
+            <h4>魔眼搜集列车</h4>
+            <p>2003年11月末。伦敦的冬意渐浓。你来找埃尔梅罗二世闲聊，却发现他状态异常糟糕——他寄托着重要思念的圣遗物被人从时钟塔的金库中盗走，现场只留下了一封来自传说中“魔眼搜集列车”的邀请函。看着老友失魂落魄却又决意要踏上这趟危险旅途的样子，作为他的好友你正在安慰他</p>
+            <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-rail" value="魔眼搜集列车"><label for="pick-rail">选择该事件</label></div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-atlas').click()">
+    <h4>阿特拉斯契约</h4>
+    <p>深冬时节。一封来自“阿特拉斯院”院长的邀请函打破了平静。埃尔梅罗二世正对着关于“布拉克莫尔墓地”的古老契约长吁短叹，这不仅关系到他那名内向弟子的故乡，更牵扯到演算未来的炼金术师与地底的谜团。看着他整理行装时那副视死如归的表情，你明白这次也必须陪他一同踏入那片被暴风雨笼罩的荒野了。</p>
+    <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-atlas" value="阿特拉斯契约"><label for="pick-atlas">选择该事件</label></div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-grandroll').click()">
+    <h4>冠位决议</h4>
+    <p>2004年2月。钟塔的权力中枢正如沸水般翻腾，最高决策会议“冠位决议”即将召开。议题直指地底迷宫“灵墓阿尔比恩”的再开发，而前任学部长哈特雷斯的阴谋也终于浮出水面。埃尔梅罗二世被夹在贵族主义与民主主义的派系斗争之间，胃痛已达极限。你看着正在整理解剖局资料的他，知道这不仅是政治斗争，更是与其过往因缘的最终了断。</p>
+    <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-grandroll" value="冠位决议"><label for="pick-grandroll">选择该事件</label></div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-prisma-s1').click()">
+    <h4>Fate/kaleid liner (第一季)</h4>
+    <p>2014年7月，日本冬木市。万花筒之杖“红宝石”与“蓝宝石”在回收职阶卡任务中临阵脱逃，擅自强迫小学生伊莉雅和美游签订契约。你，作为时钟塔指派的回收负责人（或支援者），被派遣前来处理这个烂摊子。然而，你一到冬木市就发现，现场的临时指挥者竟然是你的旧识——远坂凛。看着她和宿敌露维亚正让两个手无寸铁的孩子进行九死一生的战斗，你陷入了极大的为难：是该按规矩强行终止她们的行动，将卡片和魔杖悉数回收？还是该卖老朋友一个人情，协助她们渡过难关？</p>
+    <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-prisma-s1" value="Prisma Illya S1"><label for="pick-prisma-s1">选择该世界</label></div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-prisma-yuki').click()">
+    <h4>Fate/kaleid liner (雪下的誓言)</h4>
+    <p>约2007年，濒临毁灭的平行世界冬木市。为了争夺能实现奇迹的“神之子”美游，安萨沃斯家族发动了扭曲的圣杯战争。你，是这个世界的魔术师，也是这场战争的参与者之一。卫宫士郎是你的好友，尽管他知道你的魔术师身份，但对你的背景和真实目的知之甚少。在养父卫宫切嗣故去，士郎决心背叛“拯救世界”的理想、只为“拯救美游”的那个雪夜，被追杀的、走投无路的他找到了你。他神情决绝，向你这个他唯一能求助的“神秘侧”朋友，提出了那个足以改变命运的请求——“请你，帮我一起保护美游。”</p>
+    <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-prisma-yuki" value="Prisma Illya Vow"><label for="pick-prisma-yuki">选择该世界</label></div>
+</div>
+          <div class="timeline-card" onclick="document.getElementById('pick-tsuki').click()">
+            <h4>月姬</h4>
+            <p>1999年9月下旬。三咲町的豪门——远野家的家主新近亡故，继承权归属的传闻在私下流传。与此同时，骇人听闻的连环杀人案打破了小镇的宁静，现场留下的痕迹让人联想到非人之物。你，因故来到这座被不安阴影笼罩的城市，察觉到日常之下隐藏着某种致命的秘密。</p>
+            <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-tsuki" value="月姬"><label for="pick-tsuki">选择该世界</label></div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-fzero').click()">
+            <h4>Fate/Zero (第四次圣杯战争)</h4>
+            <p>1994年11月初。冬木市的地脉异常活跃，万能的许愿机“圣杯”即将降临的风声，已在魔术师的世界中传开。七位御主尚未全部抉择出来，你在听闻这秘闻后选择也来凑凑热闹，刚进入冬木市的时候手上就被赋予了令咒，这让你感到意外（顶替雨生龙之介的御主位置，从者自由召唤，根据实际召唤内容改变其他御主所召唤的英灵职介）</p>
+            <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-fzero" value="Fate/Zero"><label for="pick-fzero">选择该世界</label></div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-fsn').click()">
+            <h4>Fate/stay night (第五次圣杯战争)</h4>
+            <p>2004年2月下旬。距离冬木市上次的灾难已过去十年，不祥的魔力再次笼罩全城。你意外的来到这座城市，手上被赋予了令咒，联想到时钟塔的记录你诧异的发现这次的圣杯战争居然只间隔了十年就举行了（原作设定），此时虽然还没有人开始召唤从者，但是你已经嗅到了风雨欲来的感觉（顶替阿特拉姆·加里阿斯塔（Atrum Galliasta）的召唤位（原美狄亚的召唤者），从者自由召唤，根据实际召唤内容改变其他御主所召唤的英灵职介）</p>
+            <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-fsn" value="Fate/stay night"><label for="pick-fsn">选择该世界</label></div>
+          </div>
+<div class="timeline-card" onclick="document.getElementById('pick-fsn-hf').click()">
+            <h4>Fate stay night-Heaven's Feel（HF线）</h4>
+            <p>2004年2月下旬。距离冬木市上次的灾难已过去十年，不祥的魔力再次笼罩全城。你意外的来到这座城市，手上被赋予了令咒，你知道这是圣杯战争开启的前奏，但是听说上次举行仪式是10年前，此时的你存在很多疑惑但是当务之急是线召唤从者。此时虽然还没有人开始召唤从者，但你已取代了那位注定败亡的魔术师站在这里（顶替阿特拉姆·加里阿斯塔的召唤位（原美狄亚的召唤者），从者自由召唤，根据实际召唤内容改变其他御主所召唤的英灵职介)采用HF线剧情</p>
+            <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-fsn-hf" value="Fate/stay night-Heaven's Feel"><label for="pick-fsn-hf">选择该世界</label></div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-knk').click()">
+            <h4>空之境界</h4>
+            <p>1998年8月末。钢筋水泥的丛林中，新的都市传说正在蔓延。数名少女毫无征兆地从废弃的巫条大楼顶端一跃而下，结束了自己的生命。警方将此定性为集体自杀，但在网络的阴暗角落，关于“徘徊的幽灵”的讨论却愈演愈烈。你决定在一会对苍崎橙子进行委托的时候顺便问一下，最好是别和魔术有关，不然可能又要闹起来了</p>
+            <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-knk" value="空之境界"><label for="pick-knk">选择该世界</label></div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-mahou').click()">
+            <h4>魔法使之夜</h4>
+            <p>1989年11月上旬。时值80年代末，繁华时代的余晖尚未散尽。在古老与现代交织的三咲町，坡道上的洋馆里住着两位神秘的少女。近来，镇上传出废弃游乐园“童话之钟”一到夜晚就会自行运转的怪谈。一个来自深山的少年刚刚搬来此地，来到此处准备拜访一下传闻中的第五魔法使得你尚未察觉到任何事情</p>
+            <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-mahou" value="魔法使之夜"><label for="pick-mahou">选择该世界</label></div>
+          </div>
+<div class="timeline-card" onclick="document.getElementById('pick-kumano').click()">
+            <h4>魔法使之夜/隈乃温泉杀人事件</h4>
+            <p>2001年。时值盛夏。在与世隔绝的隈乃山中，矗立着一座左半边是现代新馆、右半边是昭和旧馆的诡异温泉旅馆。传闻这里隐藏着五口能实现任何愿望的秘汤，旅馆老板正为了平息灵异怪谈而大张旗鼓地举办着“捉鬼大赛”。作为刚刚踏入这座隈乃山的访客，与外界彻底失联的你尚未察觉，一场伴随着时间欺诈的魔法使连环杀人案即将在今夜拉开帷幕，而世界毁灭的倒计时早已悄然开始……</p>
+            <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-kumano" value="魔法使之夜 After-Night"><label for="pick-kumano">选择该世界</label></div>
+          </div>
+<div class="timeline-card" onclick="document.getElementById('pick-fragments').click()">
+    <h4>Fate/Prototype 苍银的碎片 (第一次东京圣杯战争)</h4>
+    <p>1991年，东京。你是一名外来魔术师，为了追寻“根源”的踪迹，你来到了这座即将成为战场的城市。你并非被圣杯战争“七人”框架所选中的御主，但在你抵达东京的瞬间，圣杯系统识别到了你的魔力，强行赋予了你第八组令咒——一个非正规的“调停者”或“闯入者”的资格。你尚未召唤从者，但已能感知到其他七组人马的厮杀，以及那股隐藏在城市之下、不属于圣杯的“兽”的胎动。你可以召唤任意职介的从者</p>
+    <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-fragments" value="Prototype Fragments"><label for="pick-fragments">选择该世界</label></div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-prototype').click()">
+    <h4>Fate/Prototype (第二次东京圣杯战争)</h4>
+    <p>1999年，东京。八年前的圣杯战争以一场巨大的灾难告终。你，作为时钟塔派遣而来、调查魔力残渣的讲师，悄然潜入了东京。你本以为这只是一次常规调查，但你低估了这片土地的异常。圣杯战争的系统再次启动，并且，它选择“外来者”的你参战，你成为了编外的第八位御主。令咒浮现在你的手背，你被迫卷入了这场战争（你可以召唤任意职介的英灵）</p>
+    <div class="pick-row"><input class="pick" type="radio" name="entry-world" id="pick-prototype" value="Prototype 1999"><label for="pick-prototype">选择该世界</label></div>
+</div>
+          <div class="timeline-card" onclick="document.getElementById('pick-apo-s1').click()">
+            <h4>Fate/Apocrypha（黑方）</h4>
+            <p>A.D. 2000年初，罗马尼亚·图利法斯。你将取代被千界树雇佣的外部魔术师，成为黑方第七位御主。你的到来将引发连锁反应，从内部撼动千界树一族的根基。任务目标是：在波诡云谲的黑方阵营中存活，并决定是协助、背叛还是颠覆他们，最终夺取大圣杯。</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-apo-s1" value="黑之阵营的变数">
+                <label for="pick-apo-s1">选择此介入点</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-apo-s2').click()">
+            <h4>Fate/Apocrypha（红方）</h4>
+            <p>A.D. 2000年初，罗马尼亚。你作为时钟塔派遣的自由魔术师，识破了监督者言峰四郎的阴谋，并未被其控制。你将与狮子劫界离一样，成为赤方阵营中不受控制的独立战力。任务目标是：与狮子劫合作或对抗，警惕言峰四郎的排除行动，并在这场大战中找到通往胜利的道路。</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-apo-s2" value="赤之阵营的独狼">
+                <label for="pick-apo-s2">选择此介入点</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-fgo').click()">
+            <h4>Fate/Grand Order (序章)</h4>
+            <p>A.D. 2015年 1月。南极冰原下的人理存续保障机构·迦勒底，为了应对“人类史将在2016年灭绝”的观测结果，正在举行决定性的会议。然而，作为第49号御主候补的你，却因为在走廊打瞌睡而迟到，刚刚踏入中央管制室，便迎来了代理所长奥尔加玛丽·阿尼姆斯菲亚严厉的斥责。你尚未意识到，这将是你拯救世界漫长旅途的、一个混乱的开端。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-fgo" value="Fate/Grand Order">
+                <label for="pick-fgo">选择该世界</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-fgo-s1').click()">
+            <h4>第一特异点 邪龙百年战争 奥尔良</h4>
+            <p>A.D. 2016年。首个特异点确认于A.D. 1431年的法国。本应结束百年战争的“圣女”贞德被处刑后，一个自称“龙之魔女”的复仇者出现，率领龙群毁灭法国。历史已确认被扭曲。作为御主的你，任务目标是：与当地势力接触，回收圣杯。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-fgo-s1" value="第一特异点">
+                <label for="pick-fgo-s1">选择该世界</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-fgo-s2').click()">
+            <h4>第二特异点 永续疯狂帝国 罗马</h4>
+            <p>A.D. 2016年。第二个圣杯反应确认于A.D. 60年的罗马帝国。观测到数位罗马皇帝同时复活，组成了远超史实的“联合罗马帝国”，意图争夺霸权。现任皇帝尼禄·克劳狄乌斯正处于劣势。作为御主的你，任务目标是：查明联合帝国成因，回收圣杯。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-fgo-s2" value="第二特异点">
+                <label for="pick-fgo-s2">选择该世界</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-fgo-s3').click()">
+            <h4>第三特异点 封锁终局四海 俄刻阿诺斯</h4>
+            <p>A.D. 2016年。第三个圣杯反应确认于A.D. 1573年的未知海域。该时代被巨大的船队封锁，不同时代的海盗与英雄在此混战，历史坐标极度混乱。传奇海盗弗朗西斯·德雷克正处于风暴的中心。作为御主的你，任务目标是：稳定灵脉，回收圣杯。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-fgo-s3" value="第三特异点">
+                <label for="pick-fgo-s3">选择该世界</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-fgo-s4').click()">
+            <h4>第四特异点 死界魔雾都市 伦敦</h4>
+            <p>A.D. 2016年。第四个圣杯反应确认于A.D. 1888年的伦敦。工业革命的顶点被浓厚的魔雾所笼罩，城市化为魔兽与自动人偶徘徊的死域，对现代人类极度危险。历史已确认被扭曲。作为御主的你，任务目标是：查明魔雾的源头，回收圣杯。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-fgo-s4" value="第四特异点">
+                <label for="pick-fgo-s4">选择该世界</label>
+            </div>
+          </div>
+ <div class="timeline-card" onclick="document.getElementById('pick-fgo-s5').click()">
+            <h4>第五特异点 北美神话大战 合众为一</h4>
+            <p>A.D. 2016年。第五个圣杯反应确认于A.D. 1783年的北美大陆。本应诞生的美利坚合众国并未出现，大陆被凯尔特与爱迪生两大势力分割，陷入全面战争。建国史已被彻底篡改。作为御主的你，任务目标是：介入战争，修正历史，回收圣杯。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-fgo-s5" value="第五特异点">
+                <label for="pick-fgo-s5">选择该世界</label>
+            </div>
+          </div>
+            <div class="timeline-card" onclick="document.getElementById('pick-fgo-s6').click()">
+            <h4>第六特异点 神圣圆桌领域 卡美洛</h4>
+            <p>A.D. 2016年。观测坐标为A.D. 1273年的耶路撒冷，但SHEBA的观测镜头被严重干扰，只能反馈回一片不应存在的广袤沙漠。零星的通讯记录中提及“圣都”与“狮子王”的字眼。历史已严重偏离。作为御主的你，任务目标是：查明特异点成因，回收圣杯。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-fgo-s6" value="第六特异点">
+                <label for="pick-fgo-s6">选择该世界</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-fgo-s7').click()">
+            <h4>第七特异点 绝对魔兽战线 巴比伦尼亚</h4>
+            <p>A.D. 2016年。最后的圣杯反应确认于B.C. 2655年的古代美索不达米亚。这是神代，人类历史最古老的时期。观测到空前规模的魔兽群正在围攻都市乌鲁克。警告：该时代的神秘远超以往，灵子转移风险极高。作为御主的你，任务目标是：与当地势力接触，回收最后的圣杯。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-fgo-s7" value="第七特异点">
+                <label for="pick-fgo-s7">选择该世界</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-fgo-solomon').click()">
+            <h4>终局特异点 冠位时间神殿 所罗门</h4>
+            <p>A.D. 2016年。人理烧却的元凶坐标已锁定。敌方大本营位于时间轴之外的虚数空间，无法进行常规灵子转移。这是对敌方主帅的最终决战。所有人员请做好战斗准备，我们将对元凶发动总攻。作为御主的你，任务目标是：击败魔术王，阻止人理烧却。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-fgo-solomon" value="终局特异点">
+                <label for="pick-fgo-solomon">选择该世界</label>
+            </div>
+          </div>
+<div class="timeline-card" onclick="document.getElementById('pick-eor1').click()">
+    <h4>亚种特异点I 恶性隔绝魔境 新宿</h4>
+    <p>A.D. 1999年，东京。本应被修正的历史出现异常，新宿区被完全隔离，化为充斥着犯罪与“恶”属性从者的魔窟。重力反转的高塔悬于天际，幻影魔人暗中操纵着阴谋。作为御主的你，任务目标是：潜入这无法无天的封锁区，与拥有“恶”之属性的反英雄们结盟，揭开这一怪谈的真相。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="entry-world" id="pick-eor1" value="Pseudo-Singularity I">
+        <label for="pick-eor1">选择该世界</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-eor2').click()">
+    <h4>亚种特异点II 传承地底世界 雅戈泰</h4>
+    <p>A.D. 2000年代，中亚地下。巨大的空洞中隐藏着被遗忘的神秘国度“雅戈泰”。这是一个女性占据绝对支配地位、男性被视为奴隶的扭曲社会，天空被极光覆盖，大地被丛林吞没。作为御主的你，任务目标是：与其说是战斗，不如说是为了生存而探索这片光怪陆离的地底世界，查明反抗人理的“愿望”究竟为何。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="entry-world" id="pick-eor2" value="Pseudo-Singularity II">
+        <label for="pick-eor2">选择该世界</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-eor3').click()">
+    <h4>亚种特异点III 尸山血河舞台 下总国</h4>
+    <p>A.D. 1639年，日本。也就是宽永十六年，本应太平的江户时代却出现了异状。你的意识被强行拉入了一个处于剪定事象边缘的平行世界。在这里，化身为魔的“英灵剑豪”们四处杀戮，为了炼成某种极恶的咒术。作为御主的你，失去了与迦勒底的联系，任务目标是：作为唯一的观测者，陪伴那位名为宫本武藏的女剑士，见证她在尸山血河中斩断宿业的最后一战。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="entry-world" id="pick-eor3" value="Pseudo-Singularity III">
+        <label for="pick-eor3">选择该世界</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-eor4').click()">
+    <h4>亚种特异点IV 禁忌降临庭园 塞勒姆</h4>
+    <p>A.D. 1692年，北美马萨诸塞州。在那个以“魔女审判”闻名的清教徒村落，被一层无法观测的黑暗之雾所笼罩。这里没有激烈的战场，只有压抑的教条与疑神疑鬼的村民。作为御主的你，为了以此身充当诱饵，化身为名为“旅艺人”剧团的一员进入村庄。任务目标是：在为期七天的“审判”降临前，在这场无法用武力解决的神秘剧目中，寻找唯一的生路。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="entry-world" id="pick-eor4" value="Pseudo-Singularity IV">
+        <label for="pick-eor4">选择该世界</label>
+    </div>
+</div>
+          <div class="timeline-card" onclick="document.getElementById('pick-lb1').click()">
+            <h4>Lostbelt No.1 永久冻土帝国 阿纳斯塔西娅</h4>
+            <p>A.D. 2017年。迦勒底遇袭，地球被“空想树”漂白。作为幸存者，你们的第一个目标是俄罗斯境内的异常世界。观测数据显示，该区域被无法解释的寒流覆盖，存在有异于泛人类史的生态系统。作为御主的你，任务目标是：调查异闻带的真实情况，确保生存。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-lb1" value="Lostbelt No.1">
+                <label for="pick-lb1">选择该世界</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-lb2').click()">
+            <h4>Lostbelt No.2 无间冰焰世纪 诸神黄昏</h4>
+            <p>A.D. 2017年。第二个异闻带坐标位于北欧。根据历史，此地的神代应早已终结，但观测结果却显示出强烈的神代反应，以及大量“巨人”的活动迹象。历史的分岐点似乎与“诸神黄昏”有关。作为御主的你，任务目标是：潜入异闻带，调查其未曾被剪定的原因。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-lb2" value="Lostbelt No.2">
+                <label for="pick-lb2">选择该世界</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-lb3').click()">
+            <h4>Lostbelt No.3 人智统合真国 秦</h4>
+            <p>A.D. 2017年。虚数潜航艇受损，紧急降落至中华异闻带。初步扫描显示，此地不存在任何纷争，呈现出一种极度发达且和平的社会形态，但这本身就是最大的异常。天空被某种巨大造物覆盖，隔绝了外界的一切。作为御主的你，任务目标是：解析当前状况，寻找修复潜航艇的方法。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-lb3" value="Lostbelt No.3">
+                <label for="pick-lb3">选择该世界</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-lb4').click()">
+            <h4>Lostbelt No.4 创世灭亡轮回 宇迦·刹土</h4>
+            <p>A.D. 2017年。下一个异闻带位于印度。此地的时间轴极不稳定，观测到世界在以极短的周期进行“毁灭”与“再生”。一个压倒性的、唯一的能量信号支配着整个区域。警告：此异闻带的法则可能与常理完全相悖。作为御主的你，任务目标是：适应异常环境，查明轮回的真相。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-lb4" value="Lostbelt No.4">
+                <label for="pick-lb4">选择该世界</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-lb5').click()">
+            <h4>Lostbelt No.5 神代巨神海洋 阿特兰蒂斯</h4>
+            <p>A.D. 2017年。迄今为止观测到的最强异闻带，位于大西洋。海面上布满了科技水平远超我方的巡逻舰队，并探测到复数的神灵级反应。这片海域本身就是一个巨大的迎击系统。作为御主的你，任务目标是：突破封锁，登陆异闻带中心区域。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-lb5" value="Lostbelt No.5">
+                <label for="pick-lb5">选择该世界</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-lb6').click()">
+            <h4>Lostbelt No.6 妖精圆桌领域 阿瓦隆·勒·菲</h4>
+            <p>A.D. 2017年。不列颠异闻带被浓厚的神秘之雾笼罩，迦勒底的观测系统几乎完全失效。这是一个情报上的“黑箱”。我们对其内部情况一无所知，只能确认其存在本身。警告：本次行动将是完全的盲目探索。作为御主的你，任务目标是：进入浓雾，获取情报，寻找异闻带之王。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-lb6" value="Lostbelt No.6">
+                <label for="pick-lb6">选择该世界</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-lb7').click()">
+            <h4>Lostbelt No.7 黄金树海纪行 纳维·米克特兰</h4>
+            <p>A.D. 2017年。最后的异闻带坐标位于南美大陆地下的巨大空洞中。扫描显示，这是一个与地表完全隔绝的、由未知大型生物主宰的原始世界。空想树的信号异常清晰，异星之神的使徒就在那里。作为御主的你，任务目标是：突入地底世界，与最后的敌人决战。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="entry-world" id="pick-lb7" value="Lostbelt No.7">
+                <label for="pick-lb7">选择该世界</label>
+            </div>
+          </div>
+<div class="timeline-card" onclick="document.getElementById('pick-oc1').click()">
+    <h4>Ordeal Call I 虚数罗针盘 Paper Moon</h4>
+    <p>虚数之海的夹缝。通往南极的航路被不可视之壁阻断，为了排除故障，你通过灵子转移潜入了迦勒底的导航礼装“虚数罗针盘”内部。这里演变成了一个由AI与程序构成的微型世界，正进行着一场旨在“清理Bug”的异质圣杯战争。作为御主的你，任务目标是：在名为“Paper Moon”的系统领域中存活，并证明那些“多余情感”存在的价值。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="entry-world" id="pick-oc1" value="Ordeal Call I">
+        <label for="pick-oc1">选择该世界</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-oc2').click()">
+    <h4>Ordeal Call II 不可逆废弃孔 Id</h4>
+    <p>A.D. 2017年（？）。当你再次睁开眼，发现自己回到了怀念的故乡——东京。没有燃烧的大地，没有异星的威胁，只有温馨的家庭与平静的学园生活。然而，这虚假的安宁却是为了囚禁你灵魂而构建的“废弃孔”。作为御主的你，任务目标是：看破这温柔的梦境，并在失去从者支援的绝境中，做出那必须切断羁绊的残酷决断。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="entry-world" id="pick-oc2" value="Ordeal Call II">
+        <label for="pick-oc2">选择该世界</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-oc3').click()">
+    <h4>Ordeal Call III 新灵长后继战 Archetype Inception</h4>
+    <p>A.D. 3000年。你被突如其来的现象传送至月球背侧的未来都市“Moon Dubai”。这里是物质极大丰富、由AI管理的绝对乐园，通过“幸福计数”来衡量生存价值。为了争夺人类未来的定义权，你被迫卷入了一场决定新任总统的“月之圣杯战争”。作为御主的你，任务目标是：作为泛人类史的代表，挑战那位试图以“永恒幸福”终结人类进化的管理者。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="entry-world" id="pick-oc3" value="Ordeal Call III">
+        <label for="pick-oc3">选择该世界</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-final').click()">
+    <h4>Final Chapter 极点的冠位指定 Chaldeas</h4>
+    <p>A.D. 2017 归零点。历经七个异闻带的巡礼，风暴边界号（Storm Border）终于突破了绝对防卫线，抵达了旅途的终点与起点——南极·迦勒底。然而，等待你们的并非归乡的温暖，而是马里斯比利·阿尼姆斯菲亚设下的最终宏愿。这里是“异星”的真身，也是为了保障人理而通过模拟置换现实的“第0号世界”。面对自称为“星球中枢”的系统，以及那个熟悉却又陌生的“奥尔加玛丽”的背影，作为旧人类史最后的御主，你的任务目标是：否定这份为了存续而抛弃人性的“绝对正确”，夺回属于泛人类史的——充满缺陷却真实的未来。由玩家决定藤丸立香的性别以及是否同时存在还是替代</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="entry-world" id="pick-final" value="Final Chapter">
+        <label for="pick-final">选择该世界</label>
+    </div>
+</div>
+          <div class="timeline-card">
+            <h4>自定义切入点</h4>
+            <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">请在此手动填写您的故事背景与起点。</p>
+            <textarea id="custom-timeline-entry" placeholder="例如：在崩坏的未来，作为最后的御主为夺回人理而战……" rows="4"></textarea>
+            <div class="pick-row" onclick="document.getElementById('pick-custom').click()">
+                <input class="pick" type="radio" name="entry-world" id="pick-custom" value="custom">
+                <label for="pick-custom">选择该切入点</label>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+  <section id="servant-timeline" class="tm-section">
+    <div class="card">
+      <h3 class="card-title">英灵切入点（选择将写入档案）</h3>
+      <div id="servant-timeline-grid">
+<div class="timeline-card" onclick="document.getElementById('pick-servant-fsf').click()">
+    <h4>Fate/strange Fake </h4>
+    <p>你在无尽的英灵座上感受到了一股狂热而扭曲的拉扯力。位于美国雪原市（Snowfield）的系统向你灌输了此次战争的基本规则，但在你灵基降临的瞬间，你就察觉到了异常——这是一个用泥沙拼凑的“伪圣杯”，真伪职阶交错，常理被肆意颠覆，甚至连高位的神灵和死徒都在暗中窥伺。命运的触媒已然连接，【你听到了召唤者的声音，请选择你的御主：蒂妮·切尔克 / 弗拉特 / 奥兰多警长 / 沙条绫香 / 捷斯塔 / 哈露莉 / 弗朗切斯卡 / 西格玛 / 银狼...】。在这场交织着谎言、异变与狂气的虚假狂欢中，你将辅佐你的御主，还是以你的意志彻底击碎这虚伪的祭坛？</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-fsf" value="Fate/strange Fake-英灵">
+        <label for="pick-servant-fsf">以此身份降临</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-servant-fha').click()">
+    <h4>Fate/hollow ataraxia REMASTERED</h4>
+    <p>第五次圣杯战争结束后的半年，冬木市。作为英灵被召唤至此的你，发现自己置身于一个荒诞的局面：战争的硝烟似乎已经散去，本该是你死我活的宿敌们，如今却在白天的街道上打工、钓鱼、享受着平凡的生活。你的灵基稳定，却失去了继续厮杀的理由。然而，属于英雄的直觉却在不断警告你——当夕阳西下，这座城市的暗面便会展露獠牙，未知的怪物正在空巷中游荡。你是选择卸下防备享受这来之不易的和平，还是在寂静的黑夜中重新举起武器？</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-fha" value="Fate/hollow ataraxia-英灵">
+        <label for="pick-servant-fha">以此身份降临</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-servant-extra').click()">
+    <h4>Fate/EXTRA</h4>
+    <p>A.D. 2030年，Moon Cell。你被召唤至月球内部的电子荒原。这里没有不确定的混战，只有严格的日程表与通过“竞技场”进行的淘汰决斗。你的御主似乎失去了一切记忆，如同一张白纸，却拥有着惊人的求生执念。作为从者，你不仅要战胜另外127骑英灵，还要在这场名为“生存”的锦标赛中，成为这位雏鸟御主唯一的剑与盾。</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-extra" value="Fate/EXTRA-英灵">
+        <label for="pick-servant-extra">以此身份降临</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-servant-ccc').click()">
+    <h4>Fate/EXTRA CCC</h4>
+    <p>A.D. 2030年，月之背侧。常规的决斗被突如其来的异变打断，你与你的御主一同坠入了不受法则保护的虚数废弃场。挡在前方的是由高级AI的扭曲爱意所构筑的“樱之迷宫”，以及作为迷宫守卫的Alter Ego。在这里，敌人最致命的武器并非宝具，而是极致的情感与隐秘的心理创伤（SG）。作为从者，你必须在这场荒诞的精神深潜中，保护御主的灵魂不被绝望与疯狂吞噬，斩开一切试图将他永远囚禁的枷锁。</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-ccc" value="Fate/EXTRA CCC-英灵">
+        <label for="pick-servant-ccc">以此身份降临</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-servant-le').click()">
+    <h4>Fate/EXTRA Last Encore</h4>
+    <p>千年后的月之炼狱。曾经繁华的灵子都市已化为废墟，绝大多数英灵早已因魔力枯竭而消散。你响应了一股源自地底深渊的强烈怨念而现界。你的御主并非追求圣杯的魔术师，而是一个为了复仇而生的“死者”。在这场已经坏掉的战争中，你是选择随波逐流，还是以此残破的灵基，陪伴这位憎恨世界的御主奏响最后的安可？</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-le" value="Last Encore-英灵">
+        <label for="pick-servant-le">以此身份降临</label>
+    </div>
+</div>
+       <div class="timeline-card" onclick="document.getElementById('pick-servant-prisma').click()">
+        <h4>Fate/kaleid liner (魔法少女伊莉雅)</h4>
+        <p>现代·冬木市（魔伊世界）。2014年夏。你并非通过圣杯召唤而来。你是在这场异常的“职阶卡”回收仪式中，从卡牌的束缚中强行挣脱的“影子”英灵。你的灵基没有收到污染具备。两名持有万花筒魔杖的魔法少女（伊莉雅与美游）已将你锁定为“回收”目标。你不会束手就擒，你将向她们展示，真正的英灵是何等恐怖的存在。(职阶卡片)</p>
+        <div class="pick-row">
+          <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-prisma" value="PrismaIllya-卡牌英灵">
+          <label for="pick-servant-prisma">以此身份降临</label>
+        </div>
+      </div>
+      <div class="timeline-card" onclick="document.getElementById('pick-servant-snow').click()">
+        <h4>Fate/kaleid liner (雪下的誓言)</h4>
+        <p>平行世界·冬木市。2007年，这个世界正走向终结，大地被冰雪覆盖。你本是爱因兹华斯家族用于实现“人类救济”的‘职阶卡’之一，但你挣脱了束缚，以不完全的形态在现世获得了自由。你没有御主，也没有盟友。在这片寂静的雪原上，你既是恩兹华斯家族的‘回收’目标，也可能成为那个孤身反抗的‘正义的伙伴’（卫宫士郎）的敌人。你的存在，是这个濒死世界的一个变数。(平行世界/职阶卡片)</p>
+        <div class="pick-row">
+          <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-snow" value="SnowPledge-卡牌英灵">
+          <label for="pick-servant-snow">以此身份降临</label>
+        </div>
+      </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-fzero').click()">
+            <h4>Fate/Zero (第四次圣杯战争)</h4>
+            <p>1994年11月初。响应圣杯的召唤，你作为英灵降临于冬木市。你与你的御主，将作为七组参战者之一，投入这场围绕万能许愿机的残酷仪式。魔术师们的阴谋、英雄们的信念在此交汇碰撞。你的任务只有一个：击败其余六名英灵，为你的御主夺取圣杯。在这场注定是悲剧的战争中，你将刻下怎样的传说？(御主选择)</p>
+            <div class="pick-row"><input class="pick" type="radio" name="servant-entry-world" id="pick-servant-fzero" value="Fate/Zero-英灵"><label for="pick-servant-fzero">以此身份降临</label></div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-fsn').click()">
+            <h4>Fate/stay night (第五次圣杯战争)</h4>
+            <p>2004年2月下旬。距离上次大战仅隔十年，冬木市的圣杯便再度启动。你作为回应召唤的英灵之一，提前降临于此。御主们尚在筹备，暗流已然涌动。这场仓促开始的圣杯战争充满了未知与诡谲，似乎有什么东西从根源上被扭曲了。作为先临的从者，你将如何利用这份先机，在这场命运的漩涡中取胜？(御主选择)</p>
+            <div class="pick-row"><input class="pick" type="radio" name="servant-entry-world" id="pick-servant-fsn" value="Fate/stay night-英灵"><label for="pick-servant-fsn">以此身份降临</label></div>
+          </div>
+<div class="timeline-card" onclick="document.getElementById('pick-servant-hf').click()">
+            <h4>Fate stay night-Heaven's Feel（HF线）</h4>
+            <p>2004年2月下旬。距离冬木市上次的灾难已过去十年，不祥的魔力再次笼罩全城。你作为回应召唤的英灵，回应了某个灵魂的呼唤。在这场充满了扭曲与阴谋的仪式中，空气中弥漫着令人不安的气息。你已做好准备，为了你的愿望或忠诚而战（自定义职阶与真名，自由选择御主（如卫宫士郎、间桐樱、远坂凛等），你的降临将直接顶替该御主原定召唤的英灵，并根据职阶唯一性改变其他阵营的配置）</p>
+            <div class="pick-row"><input class="pick" type="radio" name="servant-entry-world" id="pick-servant-hf" value="Fate/stay night-Heaven's Feel-英灵"><label for="pick-servant-hf">以此身份降临</label></div>
+          </div>
+<div class="timeline-card" onclick="document.getElementById('pick-servant-proto-1999').click()">
+    <h4>Fate/Prototype (第二次东京圣杯战争)</h4>
+    <p>A.D. 1999年，东京。八年前的浩劫并未终结，名为“兽”的阴影再次笼罩都市。七个位阶的天使将再次厮杀，为了那已被污染的愿望机。作为一名被召唤的英灵，你是选择协助那位追猎“兽”的苍银骑士，还是为了自身的愿望，在这场注定破灭的战争中夺取圣杯？</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-proto-1999" value="Fate/Prototype-1999">
+        <label for="pick-servant-proto-1999">以此身份降临</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-servant-proto-1991').click()">
+    <h4>Fate/Prototype 苍银的碎片 (第一次东京圣杯战争)</h4>
+    <p>A.D. 1991年，东京。泡沫经济的幻影笼罩都市，史无前例的第一次圣杯战争悄然开启。然而，这场仪式早已被一位连接根源的少女扭曲，她意图将七位御主作为祭品以孵化吞噬世界的“兽”。作为被召唤至此的一柱英灵，贯彻自身的信念吧</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-proto-1991" value="苍银的碎片-1991">
+        <label for="pick-servant-proto-1991">以此身份降临</label>
+    </div>
+</div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-apo-black').click()">
+            <h4>Fate/Apocrypha（黑之从者）</h4>
+            <p>A.D. 2000年初，罗马尼亚·图利法斯。你被千界树一族的魔术师召唤，成为“黑”方阵营的七名从者之一，为夺取大圣杯而战。你的同盟是六位传说中的英雄，敌人则是时钟塔派出的“赤”之阵营。然而，在这场空前规模的大战背后，你察觉到己方阵营内部亦暗藏着不稳的因子。你的武艺与智谋，将决定千界树一族的命运。(御主选择)</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-apo-black" value="黑之阵营的从者">
+                <label for="pick-servant-apo-black">选择此介入点</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-apo-red').click()">
+            <h4>Fate/Apocrypha（赤之从者）</h4>
+            <p>A.D. 2000年初，罗马尼亚。你响应时钟塔的征召，由被派遣的御主召唤而来，成为“赤”方阵营的战力。你们的目标是夺回被千界树窃取的大圣杯。但你很快发现，己方的监督者言峰四郎似乎另有图谋，并非所有同伴都值得信赖。在这场十四名英灵参与的大战中，你需要分辨谁是真正的敌人，谁又是可信的战友。(御主选择)</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-apo-red" value="赤之阵营的从者">
+                <label for="pick-servant-apo-red">选择此介入点</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-fgo-zero').click()">
+            <h4>Fate/Grand Order (迦勒底的守护者)</h4>
+            <p>A.D. 2015年 1月。你是由前所长马里斯比利秘密召唤，作为人理存续的最终保险措施而存在的“第0号英灵”。在迦勒底遭受毁灭性打击的瞬间，你被紧急唤醒。面对化为火海的设施与仅存的御主候补，你漫长的守望宣告结束。现在，遵从最初的契约，成为守护人理的最后之剑。（初期成为藤丸立香的英灵）</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-fgo-zero" value="Fate/Grand Order-英灵">
+                <label for="pick-servant-fgo-zero">以此身份降临</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-fgo-f').click()">
+            <h4>特异点F 燃烧污染都市 冬木</h4>
+            <p>A.D. 2004，冬木市。本应结束的第五次圣杯战争并未终结，城市被大火与黑影吞噬。你被迦勒底召唤，协助最后的御主调查这个人理烧却的起点。</p>
+            <div class="pick-row"><input class="pick" type="radio" name="servant-entry-world" id="pick-servant-fgo-f" value="特异点F 燃烧污染都市 冬木"><label for="pick-servant-fgo-f">选择此切入点</label></div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-fgo-s1').click()">
+            <h4>第一特异点（流浪从者）</h4>
+            <p>A.D. 1431年，法国。你并非由迦勒底召唤，而是在历史被扭曲的瞬间，作为世界的“抑制力”被唤醒。复仇的龙之魔女用憎恨的烈焰焚烧法兰西，而你作为无主的英灵，降临在这片焦土之上。是协助前来修正历史的迦勒底一行人，还是贯彻自己的正义？你将做出自己的选择。</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-fgo-s1" value="第一特异点-英灵">
+                <label for="pick-servant-fgo-s1">以此身份降临</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-fgo-s2').click()">
+            <h4>第二特异点（流浪从者）</h4>
+            <p>A.D. 60年，罗马。你被圣杯的魔力，或是这片土地本身的呼声所吸引，现界于永续疯狂的帝国。数位罗马皇帝在此掀起争霸世界的内乱。作为一名没有御主的英灵，你既可以加入一方势力，也可以选择成为变数，与前来修正历史的迦勒底合作，亲手为这场闹剧拉下帷幕。</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-fgo-s2" value="第二特异点-英灵">
+                <label for="pick-servant-fgo-s2">以此身份降临</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-fgo-s3').click()">
+            <h4>第三特异点（流浪从者）</h4>
+            <p>A.D. 1573年，未知海域。你发现自己身处一艘海盗船上，被卷入了这场由圣杯引发的、跨越时代的英雄与恶棍们的大混战。风暴与巨浪是你战斗的舞台，传说中的大海盗们是你暂时的同伴或敌人。作为一名无主的英灵，你将在这片终局之海掀起属于自己的风浪。</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-fgo-s3" value="第三特异点-英灵">
+                <label for="pick-servant-fgo-s3">以此身份降临</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-fgo-s4').click()">
+            <h4>第四特异点（流浪从者）</h4>
+            <p>A.D. 1888年，伦敦。你于死寂的魔雾中苏醒，发现这座工业革命的顶点之城已化为魔兽与机械人偶的巢穴。圣杯的持有者似乎正进行着某种邪恶的计划。作为一名无主的英灵，你是选择与潜伏于此的魔术师合作，还是与前来调查的迦勒底联手，共同揭开笼罩伦敦的阴谋？</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-fgo-s4" value="第四特异点-英灵">
+                <label for="pick-servant-fgo-s4">以此身份降临</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-fgo-s5').click()">
+            <h4>第五特异点（流浪从者）</h4>
+            <p>A.D. 1783年，北美大陆。你降临于一片被战火分裂的土地。凯尔特军与合众国军的厮杀扭曲了建国的历史。你并非属于任何一方，而是作为独立的英雄现界。是加入一方，凭借自己的武勇改变战局，还是作为第三方势力，为这片大陆寻找新的未来？神话与科技的碰撞中，你的选择至关重要。</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-fgo-s5" value="第五特异点-英灵">
+                <label for="pick-servant-fgo-s5">以此身份降临</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-fgo-s6').click()">
+            <h4>第六特异点（流浪从者）</h4>
+            <p>A.D. 1273年，圣地。你并非被召唤，而是被“流放”至此。眼前不是熟悉的圣城，而是一片被烈日炙烤的沙漠与一座威严的白色圣都。统治此地的狮子王与其麾下的圆桌骑士，以绝对的力量执行着无情的“圣裁”。作为一名外来者，你将如何在这片不应存在的土地上，对抗神灵的威光？</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-fgo-s6" value="第六特异点-英灵">
+                <label for="pick-servant-fgo-s6">以此身份降临</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-fgo-s7').click()">
+            <h4>第七特异点（流浪从者）</h4>
+            <p>B.C. 2655年，古代美索不达米亚。你响应世界的悲鸣，降临于神代末期。人类与神诀别的时代，三女神同盟与亿万魔兽正欲将人类最古老的文明毁灭殆尽。作为一名无主的英灵，你站在了守护乌鲁克、守护人类史的最终防线上。这将是你身为英雄，最为光辉的一战。</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-fgo-s7" value="第七特异点-英灵">
+                <label for="pick-servant-fgo-s7">以此身份降临</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-fgo-solomon').click()">
+            <h4>终局特异点（奇迹的召唤）</h4>
+            <p>A.D. 2016年，时间神殿。在人理烧却的最终决战中，你作为一份意料之外的战力，被无数羁绊与祈愿汇集的力量奇迹般地召唤至此。你没有御主，唯一的使命便是与其他英灵一同，向人理的篡夺者发起总攻。这是为夺回未来的最终决战，请燃尽你的灵基，为人类的胜利开辟道路！</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-fgo-solomon" value="终局特异点-英灵">
+                <label for="pick-servant-fgo-solomon">以此身份降临</label>
+            </div>
+          </div>
+<div class="timeline-card" onclick="document.getElementById('pick-servant-eor1').click()">
+    <h4>恶性隔绝魔境 新宿</h4>
+    <p>A.D. 1999年，被封锁的东京。你被召唤至这座善恶常识反转的霓虹魔都。重力反转的高塔之下，名为“幻影魔人”的融合亡灵支配着街道。作为一名流浪的英灵，你是选择加入那场为了摧毁星球而策划的完美犯罪，还是与那几位并不正义的“恶徒”联手，在陨石坠落前的最后一刻共舞一曲反叛的华尔兹？</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-eor1" value="Pseudo-Singularity I-英灵">
+        <label for="pick-servant-eor1">以此身份降临</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-servant-eor2').click()">
+    <h4>传承地底世界 雅戈泰</h4>
+    <p>A.D. 2000年代，地底空洞。你坠入了这片被极光覆盖的幻想地底。在这里，名为男性的存在沦为家畜，三位女王为了各自扭曲的欲望而征战不休。作为误入此地的英灵，你必须在这光怪陆离的丛林法则中寻找立足之地。是向那位畏惧死亡的讲述者低头，还是为了推翻这倒错的乐园而拔剑？</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-eor2" value="Pseudo-Singularity II-英灵">
+        <label for="pick-servant-eor2">以此身份降临</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-servant-eor3').click()">
+    <h4>尸山血河舞台 下总国</h4>
+    <p>A.D. 1639年，宽永年间。你从芒草丛中苏醒，空气中弥漫着令灵基作呕的血腥味。七骑化身修罗的“英灵剑豪”正在狩猎众生，试图将此国炼化为地狱。作为身处这尸山血河舞台的一员，你是选择沦为妖术师斩断宿业的祭品，还是见证那位无名的女剑士通往“零”之境界的终极一刀？</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-eor3" value="Pseudo-Singularity III-英灵">
+        <label for="pick-servant-eor3">以此身份降临</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-servant-eor4').click()">
+    <h4> 禁忌降临庭园 塞勒姆</h4>
+    <p>A.D. 1692年，异端之地。你被迷雾吞没，发现自己身处一个只能通过“扮演”来生存的清教徒村落。魔女审判的绞索悬在头顶，英灵的力量被神秘的法则压制。在这里，理智是最大的累赘。作为这出绝望戏剧的临时演员，你是要在疯狂的审判中以此身证明清白，还是聆听那来自星空彼岸的、不可名状的摇篮曲？</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-eor4" value="Pseudo-Singularity IV-英灵">
+        <label for="pick-servant-eor4">以此身份降临</label>
+    </div>
+</div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-lb1').click()">
+            <h4>Lostbelt No.1（泛人类史的残响）</h4>
+            <p>A.D. 2017年，俄罗斯异闻带。你并非从者，而是作为泛人类史的“残响”苏醒于这片永久冻土之上。这个世界不承认你的存在，世界的法则视你为必须排除的异物。在挣扎求生的“雅嘎”与冰冷统治的皇女之间，你将与同样来自泛人类史的幸存者相遇。是为他们带去希望，还是与这个世界一同沉寂？</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-lb1" value="Lostbelt No.1-英灵">
+                <label for="pick-servant-lb1">以此身份降临</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-lb2').click()">
+            <h4>Lostbelt No.2（泛人类史的残响）</h4>
+            <p>A.D. 2017年，北欧异闻带。你在这片神灵与巨人并未远去的大地上现界，身为泛人类史的英雄，你的存在本身就是对这个世界的否定。爱与被爱之人无法得到回报，诸神黄昏的火焰已燃尽一切。面对这个仅余空壳的世界，以及前来剪定它的迦勒底一行，你将挥动武器，贯彻谁的意志？</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-lb2" value="Lostbelt No.2-英灵">
+                <label for="pick-servant-lb2">以此身份降临</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-lb3').click()">
+            <h4>Lostbelt No.3（泛人类史的残响）</h4>
+            <p>A.D. 2017年，中华异闻带。你苏醒于一个没有痛苦与纷争的、永恒的“真国”。作为来自充满苦难的泛人类史的英灵，你在这个乌托邦中是一个不应存在的“病毒”。当迦勒底的闯入者打破这份虚假的和平时，你是选择守护这份安宁，还是选择唤醒这个世界应有的“人性”？</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-lb3" value="Lostbelt No.3-英灵">
+                <label for="pick-servant-lb3">以此身份降临</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-lb4').click()">
+            <h4>Lostbelt No.4（泛人类史的残响）</h4>
+            <p>A.D. 2017年，印度异闻带。你降临于一个不断重复创世与灭亡的轮回之地。在这个由唯一之神支配的世界里，你的存在是一个微不足道的瑕疵。当迦勒底一行人为了斩断这份轮回而奋战时，你将作为见证者，或是参与者，直面何为“善”与“恶”的终极诘问。</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-lb4" value="Lostbelt No.4-英灵">
+                <label for="pick-servant-lb4">以此身份降临</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-lb5').click()">
+            <h4>Lostbelt No.5（泛人类史的残响）</h4>
+            <p>A.D. 2017年，大西洋异闻带。你被召唤至这片由奥林波斯众神统治的海洋。作为泛人类史的英灵，你被这个世界的支配者视为必须击落的“星辰”。面对武装到牙齿的机神舰队与真正的神明，你将与迦勒底的幸存者们并肩作战，为了突破这道“神代”的防线，进行一场壮绝的远航。</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-lb5" value="Lostbelt No.5-英灵">
+                <label for="pick-servant-lb5">以此身份降临</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-lb6').click()">
+            <h4>Lostbelt No.6（泛人类史的残响）</h4>
+            <p>A.D. 2017年，不列颠异闻带。你迷失在隔绝一切的浓雾中，降临于妖精们居住的国度。这里与你所知的泛人类史截然不同，充满了童话般的色彩与无情的法则。作为外来者，你将见证一个延续了万年的谎言，并在这场关于“救世主”的预言中，扮演一个无人预料到的角色。</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-lb6" value="Lostbelt No.6-英灵">
+                <label for="pick-servant-lb6">以此身份降临</label>
+            </div>
+          </div>
+          <div class="timeline-card" onclick="document.getElementById('pick-servant-lb7').click()">
+            <h4>Lostbelt No.7（泛人类史的残响）</h4>
+            <p>A.D. 2017年，南美异闻带。你坠入地球的巨大空洞，来到一片由恐龙主宰的原始森林。作为泛人类史的英灵，你是在这个“黄金树海”中最后的、也是最强的抵抗者。面对异星之神最后的使徒与世界的真相，你将与迦勒底的同伴一起，为人理的未来，打出最后一张王牌。</p>
+            <div class="pick-row">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-lb7" value="Lostbelt No.7-英灵">
+<label for="pick-servant-lb7">以此身份降临</label>
+            </div>
+          </div>
+<div class="timeline-card" onclick="document.getElementById('pick-servant-oc1').click()">
+    <h4>Ordeal Call I 虚数罗针盘 Paper Moon</h4>
+    <p>虚数之海的夹缝深处。你苏醒于一个由数据堆砌而成的微型世界“Paper Moon”。这里正进行着一场为了选拔“完美人类”而设定的圣杯战争，而身为“异质”的你，从降临的那一刻起便被系统标记为必须切除的Bug。作为一名被理性世界所排斥的英灵，你是选择屈从于那位绝对管理者的净化程序，还是与那些产生了“心”的AI御主共舞，证明哪怕是歪曲的存在也有其生存的意义？</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-oc1" value="Ordeal Call I-英灵">
+        <label for="pick-servant-oc1">以此身份降临</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-servant-oc2').click()">
+    <h4>Ordeal Call II 不可逆废弃孔 Id</h4>
+    <p>看似平静的现代东京，却是建构在精神废墟之上的牢笼。你发现自己失去了从者的力量，被迫在这座名为“Id”的学园都市中扮演着平凡的教师或学生。然而，午夜的惨叫与“灵基断裂”的阴影时刻提醒着你：这里是吞噬英灵的黑洞。作为背负着沉重情感的复仇者或其见证者，你是选择沉溺于这虚假的温情日常，还是化作焚尽一切谎言的劫火，哪怕这意味着要亲手粉碎御主最渴望的梦境？</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-oc2" value="Ordeal Call II-英灵">
+        <label for="pick-servant-oc2">以此身份降临</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-servant-oc3').click()">
+    <h4>Ordeal Call III 新灵长后继战 Archetype Inception</h4>
+    <p>A.D. 3000年，月之背侧。你降临在物质极大丰富的理想乡“Moon Dubai”，这里没有死亡与痛苦，唯有被量化的“幸福计数”决定着生存的资格。为了争夺星球的各种可能性，一场决定新灵长未来的“总统大选”正在进行。面对试图将旧人类完全格式化的“月之癌”，你是选择成为新世界永恒的居民，还是作为泛人类史的顽固基石，在这个被数据淹没的未来投下否定的一票？</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-oc3" value="Ordeal Call III-英灵">
+        <label for="pick-servant-oc3">以此身份降临</label>
+    </div>
+</div>
+<div class="timeline-card" onclick="document.getElementById('pick-servant-final').click()">
+    <h4>Final Chapter 极点的冠位指定 Chaldeas</h4>
+    <p>A.D. 2017，绝对零度。你回应了来自空洞世界中心的决死召唤，现界于南极大陆——那个被称作迦勒底亚斯的“异星”核心。这里是人理保障的起点，也是为了存续而置换现实的终焉祭坛。面对企图将泛人类史作为“旧档案”废弃的星球中枢，以及那位背负着全人类记忆却必须自我否定的御主。你是选择顺从那毫无瑕疵的理性管理，还是挥舞宝具，为了守护那充满伤痕与错误的“人类尊严”，向神明发起最后的叛逆？</p>
+    <div class="pick-row">
+        <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-final" value="Final Chapter-英灵">
+        <label for="pick-servant-final">以此身份降临</label>
+    </div>
+</div>
+          <div class="timeline-card">
+            <h4>自定义切入点</h4>
+            <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">请在此手动填写您的故事背景与起点。</p>
+            <textarea id="custom-timeline-entry" placeholder="例如：在某个不为人知的地方展开的亚种圣杯战争，作为从者而被召唤而来" rows="4"></textarea>
+            <div class="pick-row" onclick="document.getElementById('pick-custom').click()">
+                <input class="pick" type="radio" name="servant-entry-world" id="pick-servant-custom" value="custom-servant">
+                <label for="pick-custom-s">选择此介入点</label>
+            </div>
+          </div>
+    </div>
+  </section>
+  <section id="characters" class="tm-section">
+    <div class="card">
+      <h3 class="card-title">角色档案登录</h3>
+      <div id="char-grid"></div>
+    </div>
+  </section>
+  <section id="roll" class="tm-section">
+    <div class="card">
+      <h3 class="card-title">天赋抽取（10选2）</h3>
+      <div id="roll-toolbar">
+        <button id="do-roll" class="btn primary">生成 10 项</button>
+        <span style="color:#a8b2d1">已选：<b id="pick-count">0</b> / 2</span>
+        <button id="clear-picks" class="btn">清空选择</button>
+      </div>
+      <div id="roll-grid"></div>
+    </div>
+    <div class="card">
+        <h3 class="card-title">自定义天赋</h3>
+        <div class="form-field full-width">
+            <textarea id="custom-talent" rows="2" placeholder="输入自定义条目（将与所选一并写入档案）"></textarea>
+        </div>
+    </div>
+  </section>
+  <section id="profile" class="tm-section">
+    <div class="card">
+      <h3 class="card-title">魔术师信息登录</h3>
+      <div class="form-grid">
+        <div class="form-field"><label for="p-name">姓名</label><input id="p-name" placeholder="如：远坂、间桐、苍崎"></div>
+        <div class="form-field"><label for="p-gender">性别</label><input id="p-gender" placeholder="男 / 女 / 未指定"></div>
+        <div class="form-field"><label for="p-age">年龄</label><input id="p-age" placeholder="通常在16-30岁之间"></div>
+        <div class="form-field"><label for="p-look">外貌</label><input id="p-look" placeholder="发色、瞳色、气质等"></div>
+        <div class="form-field"><label for="p-body">体型</label><input id="p-body" placeholder="高挑、健壮、纤细等"></div>
+        <div class="form-field"><label for="p-origin">起源</label><input id="p-origin" placeholder="如：剑、虚无、重复"></div>
+        <div class="form-field">
+          <label for="p-circuit-quantity">魔术回路·量</label>
+          <select id="p-circuit-quantity" class="form-field-select">
+            <option value="D级 (1-9条)">D级 (1-9条)</option>
+            <option value="C级 (10-29条)" selected>C级 (10-29条)</option>
+            <option value="B级 (30-49条)">B级 (30-49条)</option>
+            <option value="A级 (50-99条)">A级 (50-99条)</option>
+            <option value="EX级 (100条以上)">EX级 (100条以上)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="p-circuit-quality">魔术回路·质</label>
+          <select id="p-circuit-quality" class="form-field-select">
+            <option value="E~D级 (劣等)">E~D级 (劣等)</option>
+            <option value="C级 (凡庸/平均)" selected>C级 (凡庸/平均)</option>
+            <option value="B级 (优秀)">B级 (优秀)</option>
+            <option value="A级 (最高等级/异质 - Abnormal)">A级 (最高等级/异质 - Abnormal)</option>
+            <option value="EX级 (规格外/特殊 - Special)">EX级 (规格外/特殊 - Special)</option>
+          </select>
+        </div>
+        <div class="form-field"><label for="p-persona">性格</label><input id="p-persona" placeholder="如：冷静、傲娇、利己"></div>
+        <div class="form-field"><label for="p-creed">魔术师准则</label><input id="p-creed" placeholder="如：追求根源、守护家族"></div>
+        <div class="form-field"><label for="p-dream">梦想</label><input id="p-dream" placeholder="如：成为魔法使、复兴家业"></div>
+        <div class="form-field"><label for="p-birth">出身</label><input id="p-birth" placeholder="如：时钟塔贵族、在野家系"></div>
+        <div class="form-field full-width"><label for="p-notes">补充说明</label><textarea id="p-notes" rows="4" placeholder="可在此填写更多背景故事、人际关系等……"></textarea></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="card-title">合并预览</h3>
+      <div id="profile-merge"></div>
+      <div id="profile-actions">
+        <button id="build-profile" class="btn primary">生成档案文本</button>
+        <button id="copy-profile" class="btn">复制到剪贴板</button>
+      </div>
+    </div>
+  </section>
+  <section id="servant-profile" class="tm-section">
+    <div class="card">
+        <h3 class="card-title">英灵基础信息</h3>
+        <div class="form-grid">
+            <div class="form-field">
+                <label for="s-class">职阶 (Class)</label>
+                <select id="s-class">
+                    <option>Saber</option>
+                    <option>Archer</option>
+                    <option>Lancer</option>
+                    <option>Rider</option>
+                    <option>Caster</option>
+                    <option>Assassin</option>
+                    <option>Berserker</option>
+                    <option>Ruler</option>
+                    <option>Avenger</option>
+                    <option>Moon Cancer</option>
+                    <option>Foreigner</option>
+                    <option>Pretender</option>
+                </select>
+            </div>
+            <div class="form-field"><label for="s-master">御主 (Master)</label><input id="s-master" placeholder="当前召唤你的魔术师"></div>
+            <div class="form-field full-width"><label for="s-name">真名 (True Name)</label><input id="s-name" placeholder="英雄的真实姓名"></div>
+            <div class="form-field"><label for="s-gender">性别</label><input id="s-gender" placeholder="男 / 女 / 无"></div>
+            <div class="form-field"><label for="s-height-weight">身高/体重</label><input id="s-height-weight" placeholder="175cm / 63kg"></div>
+            <div class="form-field"><label for="s-alignment">属性</label><input id="s-alignment" placeholder="秩序·善, 混沌·恶, etc."></div>
+            <div class="form-field"><label for="s-appearance">样貌</label><input id="s-appearance" placeholder="金发、碧眼、身着铠甲"></div>
+            <div class="form-field"><label for="s-personality">性格</label><input id="s-personality" placeholder="恪守骑士道、正直、忠诚"></div>
+            <div class="form-field full-width"><label for="s-weapon-type">武器类型</label><input id="s-weapon-type" placeholder="圣剑、长枪、双刀等"></div>
+            <div class="form-field full-width"><label for="s-origin-story">出身/传说</label><textarea id="s-origin-story" rows="4" placeholder="简述该英灵的背景故事、英雄传说等……"></textarea></div>
+        </div>
+    </div>
+    <div class="card">
+        <h3 class="card-title">能力值 (Parameters)</h3>
+        <div class="param-grid">
+            <div class="form-field">
+                <label for="s-param-str">筋力 (Strength)</label>
+                <select id="s-param-str">
+                    <option>A</option><option>B</option><option selected>C</option><option>D</option><option>E</option><option>EX</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label for="s-param-end">耐久 (Endurance)</label>
+                <select id="s-param-end">
+                    <option>A</option><option>B</option><option selected>C</option><option>D</option><option>E</option><option>EX</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label for="s-param-agi">敏捷 (Agility)</label>
+                <select id="s-param-agi">
+                    <option>A</option><option>B</option><option selected>C</option><option>D</option><option>E</option><option>EX</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label for="s-param-man">魔力 (Mana)</label>
+                <select id="s-param-man">
+                    <option>A</option><option>B</option><option selected>C</option><option>D</option><option>E</option><option>EX</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label for="s-param-luc">幸運 (Luck)</label>
+                <select id="s-param-luc">
+                    <option>A</option><option>B</option><option selected>C</option><option>D</option><option>E</option><option>EX</option>
+                </select>
+            </div>
+            <div class="form-field">
+                <label for="s-param-np">宝具 (NP)</label>
+                <select id="s-param-np">
+                    <option>A</option><option>B</option><option selected>C</option><option>D</option><option>E</option><option>EX</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <h3 class="card-title">职阶技能 & 保有技能 (10选3)</h3>
+        <div id="servant-skill-toolbar">
+            <button id="do-servant-roll" class="btn primary">抽取 10 项技能</button>
+            <span>已选：<b id="servant-pick-count">0</b> / 3</span>
+            <button id="clear-servant-picks" class="btn">清空选择</button>
+        </div>
+        <div id="servant-skill-grid"></div>
+    </div>
+    <div class="card">
+        <h3 class="card-title">自定义技能</h3>
+        <div class="form-grid">
+            <div class="form-field full-width">
+                <label for="custom-servant-skill-name">技能名称</label>
+                <input id="custom-servant-skill-name" placeholder="如：龙之因子 EX">
+            </div>
+            <div class="form-field full-width">
+                <label for="custom-servant-skill-desc">技能描述</label>
+                <textarea id="custom-servant-skill-desc" rows="3" placeholder="在此输入自定义技能的详细效果描述..."></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <h3 class="card-title">宝具 (Noble Phantasm)</h3>
+        <div class="form-field full-width">
+            <div class="np-group">
+                <div class="form-field"><label for="s-np1-name">宝具 1 - 名称</label><input id="s-np1-name" placeholder="誓约胜利之剑 (Excalibur)"></div>
+                <div class="form-field"><label for="s-np1-rank">宝具 1 - 等级</label><input id="s-np1-rank" placeholder="A++"></div>
+                <div class="form-field"><label for="s-np1-type">宝具 1 - 种类</label><input id="s-np1-type" placeholder="对城宝具"></div>
+                <div class="form-field"><label for="s-np1-desc">宝具 1 - 描述</label><textarea id="s-np1-desc" rows="3" placeholder="解放真名后，将所有者的魔力转换为“光”，并放出高热光束的究极斩击。"></textarea></div>
+            </div>
+            <div class="np-group">
+                <div class="form-field"><label for="s-np2-name">宝具 2 - 名称 (可选)</label><input id="s-np2-name" placeholder=""></div>
+                <div class="form-field"><label for="s-np2-rank">宝具 2 - 等级</label><input id="s-np2-rank" placeholder=""></div>
+                <div class="form-field"><label for="s-np2-type">宝具 2 - 种类</label><input id="s-np2-type" placeholder=""></div>
+                <div class="form-field"><label for="s-np2-desc">宝具 2 - 描述</label><textarea id="s-np2-desc" rows="3" placeholder=""></textarea></div>
+            </div>
+        </div>
+    </div>
+ <div class="card">
+        <h3 class="card-title">合并预览</h3>
+        <div id="servant-profile-merge"></div>
+        <div id="servant-profile-actions">
+            <button id="build-servant-profile" class="btn primary">生成英灵档案</button>
+            <button id="copy-servant-profile" class="btn">复制到剪贴板</button>
+        </div>
+    </div>
+  </section>
+  <section id="log" class="tm-section">
+    <div class="card">
+      <h3 class="card-title">更新日志</h3>
+      <div id="changelog" spellcheck="false">
+        <p style="color:#a8b2d1">10/3 - 首次发布。</p>
+        <p style="color:#a8b2d1">10/4 - 在世界观页面追加“实力划分”模块；追加“英灵登录”面板及专属技能抽取模块。</p>
+        <p style="color:#a8b2d1">10/4 - 追加战斗精细化/情感细腻化/时序引擎/神话重现/瑟瑟圣杯mod</p>
+       <p style="color:#a8b2d1">10/6 - 更新FGO第一部和第二部全部内容，新增大量切入点，更新FGO/迦勒底相关设定</p>
+<p style="color:#a8b2d1">10/8- 彻底精修重写了FG0第一部七个特异点剧情和第二部七个异闻带的剧情，修复了若干评论区提出的问题
+---
+修改了魔法使之夜/空之境界/月姬的若干评论区剧情人设问题，修复了着装问题。月姬加设多位NPC，原作六条线均有预设，但是主线还是月姬，其他线并未细致描写，只是给出了可能性，受限于篇幅和Galgame和AI平台游玩的特点做了扩展。
+---
+新增多个FGO特异点相关章节NPC的详细信息，目前已更新约57位NPC，降低OOC概率，名字触发，游玩对应章节打上，度过后卸载mod，可以体验不同时期的不同角色性格变化特质。
+---
+FZ/FSN的同职介问题也做了修复，待玩家游玩后给出反馈。</p>
+<p style="color:var(--accent-cyan)">10/12 - 更新了FA的内容，新增更加完善的英灵车卡面板，以及合理化的英灵切入点，修复了大量的bug</p>
+<p style="color:var(--accent-cyan)">10/15 - 移除了两个模块内容作为mod自由加载，修改了内置思维链，加强了记忆区稳定性，增加改动部分按钮，出现记忆丢失问题请用按钮修复</p>
+<p style="color:var(--accent-cyan)">10/19更新魔法少女伊莉雅第一季-第四季内容+剧场版雪下誓言内容，更新苍银碎片（fate原典第一和第二次东京圣杯战争）修复若干评论区问题</p>
+<p style="color:var(--accent-cyan)">10/25在粉丝的帮助下重写的魔法使之夜的剧情，修复若干评论区bug</p>
+<p style="color:var(--accent-cyan)">10/28修复了开局实力定位不准的问题，修复了格式错乱英灵使用魔术师面板的问题，修复了出现pre style="white-space: pre-wrap;"会导致面板堆积的问题，修复了命运选择面板概率出现字体虚化的问题。</p>
+<p style="color:var(--accent-cyan)">10/29更新埃尔梅罗二世事件簿1-5卷内容剥离城阿德拉/双貌塔伊泽尔玛/魔眼搜集列车</p>
+<p style="color:var(--accent-cyan)">11/3更新英灵图鉴，作为mod加载No.01-100位英灵数据，其余角色待更新</p>
+<p style="color:var(--accent-cyan)">11/9修复记忆区格式错乱及稳定记忆区，修复存档转移时出现时间线错乱的现象，英灵图鉴新增401-451位的英灵数据，移除卫宫饭/嘉年华/从漫画里了解FGO/藤丸立香搞不明白四部作品内容出新卡型月小世界囊括</p>
+<p style="color:var(--accent-cyan)">11/13更新了201-300编号英灵，泳装圣诞等英灵需要名字需要正确出现才能生效，泳装需要带泳装字样名字上加上对应的状态才能准确召唤，避免的了一个名字触发多个世界书。修复评论区若干bug</p>
+<p style="color:var(--accent-cyan)">11/24号更新总计更新12个英灵切入点和10个魔术师/御主切入点Fate/EXTRA&Fate/EXTRA Last Encore，更新FGO奏章1-3，虚数罗针盘/不可逆废弃孔/新灵长后继战，更新FGO1.5亚种特异点恶性隔绝魔境 新宿/传承地底世界 雅戈泰/尸山血河舞台 下总国/禁忌降临庭园 塞勒姆。修复Fate/Prototype 苍银的碎片/Fate/Prototype的英灵切入点。修复若干评论区bug</p>
+<p style="color:var(--accent-cyan)">12.8更新埃尔梅罗二世事件簿阿特拉斯契约和冠位决议内容，修复评论区若干bug，3.0简单适配，但是还是会简化，只能说尽力了，等正式版吧</p>
+<p style="color:var(--accent-cyan)">12/15更新英灵图鉴补全100-200部分，但是需要重新订阅</p>
+<p style="color:var(--accent-cyan)">1/3更新英灵图鉴补全所有内容更新部分FGO设定，修复部分反馈bug</p>
+<p style="color:var(--accent-cyan)">1/18终章内容更新，更新两个切入点。包括我自己续写的结局，为FGO画上一个圆满的句号，修复部分bug</p>
+<p style="color:var(--accent-cyan)">2.24更新FGO/魔法使之夜联动 新增切入点|2.2更新部分触发bug和品论区反馈问题更新HF线御主切入点和英灵切入点</p>
+<p style="color:var(--accent-cyan)">3.5更新了部分FSF的内容，切入点的相关设定已经完善，但是剧情还没做好，所以没有开放出完整的切入点，可以通过【Fate/strange Fake】作为触发词书写自定义切入点进行游玩</p>
+<p style="color:var(--accent-cyan)">3.13更新两个FSF的切入点，内容较多还在完善中</p>
+<p style="color:var(--accent-cyan)">3.17FSF已经更新至最新的第九卷内容施工结束</p>
+<p style="color:var(--accent-cyan)">5.12更新Fate/EXTRA CCC英灵和御主切入点/更新Fate/hollow ataraxia REMASTERED英灵和御主切入点</p>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="char-modal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modal-title" class="modal-title">编辑角色档案</h3>
+            <button id="modal-close-btn" class="modal-close-btn" aria-label="关闭">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-field">
+                <label for="modal-char-name">角色姓名</label>
+                <input id="modal-char-name" class="char-item-name" placeholder="输入角色姓名/代号">
+            </div>
+            <div class="form-field">
+                <label for="modal-char-desc">详细描述</label>
+                <textarea id="modal-char-desc" placeholder="在此填写简述、阵营、特征等……"></textarea>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+(function(){const e=8e3,t=document.getElementById("loader-overlay"),n=document.getElementById("progress-bar"),o=document.getElementById("progress-percent"),a=document.getElementById("loader-status-text"),l=document.getElementById("magic-circle"),d=document.getElementById("loader-skip-btn"),c="ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛋᛏᛒᛖᛗᛚᛜᛞᛟᚪᚫᚣᛠᛡᛣ•".slice(0,-1),r=document.getElementById("runeTextPath");r&&(r.textContent=(c+"  ").repeat(2));const i=["解析灵子记录...","校准魔术基盘...","同步阿赖耶识...","观测编纂事象...","连接英灵之座...","确认世界线收束...","构筑召唤法阵...","第三魔法展开..."];let s=0;const m=setInterval(()=>{a.classList.remove("visible"),setTimeout(()=>{s=(s+1)%i.length,a.textContent=i[s],a.classList.add("visible")},50)},1500);let u=0;const p=setInterval(()=>{u=Math.min(100,u+1),n.style.width=u+"%",o.textContent=u+"%",85===u&&l.classList.add("runes-ready"),90===u&&l.classList.add("spin-ready"),u>=100&&clearInterval(p)},e/100);function g(){try{clearInterval(m)}catch(e){}try{clearInterval(p)}catch(e){}u=100,n.style.width="100%",o.textContent="100%",l.classList.add("runes-ready","spin-ready"),requestAnimationFrame(()=>t.classList.add("hidden"))}window.addEventListener("load",()=>setTimeout(g,e)),d&&d.addEventListener("click",g)})();
+(function(){const e=document.getElementById("particles-canvas");if(e&&e.getContext){const t=e.getContext("2d");function n(){e.width=innerWidth,e.height=innerHeight}n(),window.addEventListener("resize",n);const o={x:null,y:null};window.addEventListener("mousemove",e=>{o.x=e.x,o.y=e.y});class a{constructor(e,t,n,o,l,d){Object.assign(this,{x:e,y:t,dx:n,dy:o,size:l,color:d})}draw(){t.beginPath(),t.arc(this.x,this.y,this.size,0,2*Math.PI),t.fillStyle=this.color,t.fill()}update(){this.x>e.width||this.x<0?this.dx=-this.dx:void 0,this.y>e.height||this.y<0?this.dy=-this.dy:void 0;const n=o.x-this.x,a=o.y-this.y;Math.sqrt(n*n+a*a)<150?(this.x+=.5*this.dx,this.y+=.5*this.dy):(this.x+=this.dx,this.y+=this.dy),this.draw()}}let l=[];function d(){l=[];const t=(e.height*e.width)/9e3;for(let e=0;e<t;e++){const t=2*Math.random()+.5,n=Math.random()*(innerWidth-2*t-2*t)+2*t,o=Math.random()*(innerHeight-2*t-2*t)+2*t,c=.4*Math.random()-.2,r=.4*Math.random()-.2;l.push(new a(n,o,c,r,t,"rgba(168,178,209,.5)"))}}function c(){requestAnimationFrame(c),t.clearRect(0,0,innerWidth,innerHeight);const n=t.createLinearGradient(0,0,e.width,e.height);n.addColorStop(0,"#0a192f"),n.addColorStop(1,"#132f4c"),t.fillStyle=n,t.fillRect(0,0,e.width,e.height),l.forEach(e=>e.update())}d(),c(),window.addEventListener("resize",d)}})();
+(function(){
+    const mainNav = document.getElementById('horizontal-nav');
+    if(mainNav){
+        const navBtns = mainNav.querySelectorAll('.nav-btn');
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                mainNav.querySelector('.nav-btn.active')?.classList.remove('active');
+                document.querySelector('.tm-section.active')?.classList.remove('active');
+                btn.classList.add('active');
+                const targetId = btn.getAttribute('data-target');
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) targetSection.classList.add('active');
+            });
+        });
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+        mainNav.addEventListener('mousedown', (e) => {
+            isDown = true;
+            mainNav.classList.add('active-drag');
+            startX = e.pageX - mainNav.offsetLeft;
+            scrollLeft = mainNav.scrollLeft;
+        });
+        ['mouseleave', 'mouseup'].forEach(event => mainNav.addEventListener(event, () => {
+            isDown = false;
+            mainNav.classList.remove('active-drag');
+        }));
+        mainNav.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - mainNav.offsetLeft;
+            const walk = (x - startX) * 2;
+            mainNav.scrollLeft = scrollLeft - walk;
+        });
+    }
+    document.querySelectorAll(".accordion-trigger").forEach(trigger => {
+        trigger.addEventListener("click", () => {
+            const item = trigger.parentElement;
+            item.classList.toggle("active");
+            const content = trigger.nextElementSibling;
+            content.style.maxHeight = item.classList.contains("active") ? content.scrollHeight + "px" : null;
+        });
+    });
+    const charGrid = document.getElementById('char-grid');
+    const modal = document.getElementById('char-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalNameInput = document.getElementById('modal-char-name');
+    const modalDescTextarea = document.getElementById('modal-char-desc');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const charData = [
+         { name: '两仪式', img: 'https://cdn.jsdelivr.net/gh/lix14031-arch/TypeMoon/liangyishi.jpg', desc: '出身于拥有异能的古老退魔家族——两仪家，其身体直接与万物的根源『』相连。因意外事故，代表肯定的人格『织』陷入沉睡，换来了能目视万物之『死』的『直死之魔眼』。平日里身着和服，手持利刃，在城市的阴暗角落中斩杀怪异。外表看似冷漠疏离，内心却渴望着普通的幸福，是徘徊于日常与非日常夹缝中的孤独少女。' },
+        { name: '苍崎青子', img: 'https://cdn.jsdelivr.net/gh/lix14031-arch/TypeMoon/qingzi.jpg', desc: '现存的五位魔法使之一，司掌第五魔法『青』。在学生时代便继承了魔法，性格豪爽奔放，行事不拘一格，被誉为『Magic Gunner』。她的魔法涉及时间旅行与事象替换，能够将“结果”提前，拥有着颠覆因果的破坏力。尽管身负绝大的力量，却选择以一个普通人的身份生活，是游走于魔术世界与现代社会之间的稀有存在。' },
+        { name: '阿尔托莉雅', img: 'https://cdn.jsdelivr.net/gh/lix14031-arch/TypeMoon/saber.webp', desc: '古不列颠传说中的亚瑟王，以『Saber』的职阶现世的从者。为了拯救濒临毁灭的故国而拔出选定之剑，从此身体停止成长，以少女之姿背负起王的宿命。她恪守骑士道，正直而忠诚，但内心深处却为未能拯救国家而深感悔恨。手持誓约胜利之剑（Excalibur），为追寻圣杯的奇迹而战，是一位既高洁又食量惊人的少女骑士王。' },
+        { name: '久远寺有珠', img: 'https://cdn.jsdelivr.net/gh/lix14031-arch/TypeMoon/youzhu.png', desc: '隐居于久远寺邸的纯粹魔女，被称为『天生的魔女（Born Witch）』。性格孤高、不喜与人交往，是苍崎青子的同居人与魔术上的导师。她继承了古老的童话魔术（Ploy），能够将一个个完整的故事化为现实，创造出强大而诡异的怪物使魔。作为现代最后的魔女，她守护着神秘的边界。' },
+        { name: '远坂凛', img: 'https://cdn.jsdelivr.net/gh/lix14031-arch/TypeMoon/yuanbanlin.png', desc: '魔术名门远坂家的现任当主，继承了家族代代相传的宝石魔术。作为第五次圣杯战争的御主，她是一位能力全面、知识渊博的优等生。时刻秉持着『时刻保持优雅』的家训，外表看似高傲难以接近，实则内心善良且富有同情心。性格坚强好胜，但关键时刻总会出些小差错（掉链子），是一位兼具优雅、强大与可爱反差的现代魔术师。' },
+        { name: '爱尔奎特', img: 'https://cdn.jsdelivr.net/gh/lix14031-arch/TypeMoon/yueji.png', desc: '真祖的王族，被称为『真祖的公主』的吸血鬼。拥有将自己的意志直接反映到现实的究极能力『空想具現化』。原本沉睡于千年城中，因某个契机苏醒并来到人类世界，追杀宿敌。性格天真烂漫，对现代社会充满好奇，但其本质是作为星球抑制力的处刑装置而诞生。被远野志贵『杀死』一次后力量大幅削弱，从此与这位少年结下了奇妙的缘分。' },
+    ];
+    while (charData.length < 30) {
+        charData.push({ name: '', img: '', desc: '' });
+    }
+    let currentEditingIndex = -1;
+    function renderAllCards() {
+        if (!charGrid) return;
+        charGrid.innerHTML = '';
+        const frag = document.createDocumentFragment();
+        for(let i = 0; i < 30; i++){
+            const data = charData[i];
+            const wrap = document.createElement("div");
+            wrap.className = "char-item";
+            wrap.dataset.index = i;
+            const imgHtml = data.img 
+                ? `<img src="${data.img}" alt="${data.name || ''}" loading="lazy">`
+                : `<span>#${i + 1}<br/>待填充</span>`;
+            const nameValue = data.name || `角色 #${i+1}`;
+            wrap.innerHTML = `
+                <div class="char-item-img">${imgHtml}</div>
+                <div class="char-item-name">${nameValue}</div>
+            `;
+            frag.appendChild(wrap);
+        }
+        charGrid.appendChild(frag);
+    }
+    function openModal(index) {
+        currentEditingIndex = index;
+        const data = charData[index];
+        modalTitle.textContent = data.name ? `档案: ${data.name}` : `编辑角色档案 #${index + 1}`;
+        modalNameInput.value = data.name;
+        modalDescTextarea.value = data.desc;
+        const isEditable = !data.name; 
+        modalNameInput.readOnly = !isEditable;
+        modalDescTextarea.readOnly = !isEditable;
+        modal.style.display = 'flex';
+    }
+    function closeModal() {
+        if (currentEditingIndex > -1) {
+            const data = charData[currentEditingIndex];
+            const isEditable = !data.name;
+            if(isEditable) { 
+                data.name = modalNameInput.value;
+                data.desc = modalDescTextarea.value;
+                const card = charGrid.querySelector(`[data-index='${currentEditingIndex}']`);
+                if(card) {
+                    card.querySelector('.char-item-name').textContent = data.name || `角色 #${currentEditingIndex + 1}`;
+                    if(data.img) {
+                        card.querySelector('.char-item-img img').alt = data.name;
+                    }
+                }
+            }
+        }
+        modal.style.display = 'none';
+        currentEditingIndex = -1;
+    }
+    function autoResize(textarea) {
+        textarea.style.height = 'auto';
+        textarea.style.height = (textarea.scrollHeight) + 'px';
+    }
+    if(charGrid && modal){
+        renderAllCards();
+        charGrid.addEventListener('click', (e) => {
+            const card = e.target.closest('.char-item');
+            if (card) {
+                const index = parseInt(card.dataset.index, 10);
+                openModal(index);
+            }
+        });
+        modalCloseBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    }
+    document.querySelectorAll('textarea').forEach(ta => {
+        ta.addEventListener("input", () => autoResize(ta), false);
+    });
+})();
+const ROLL_POOL = [
+    { k: "起源觉醒·[切断]", d: "你的本质是“切断”与“结合”。你擅长分离与连接万物，无论是物理的拆解还是概念的割裂都得心应手。但你的命运也将充满生离死别，无法与任何事物保持长久安稳的联系。" },
+    { k: "起源觉醒·[吞噬]", d: "你的本质是“吞噬”。你能通过吸收他者的血肉乃至灵魂来获取力量与知识，但你永远无法满足，时刻被原始的饥饿感和吞噬一切的欲望所折磨。" },
+    { k: "起源觉醒·[虚无]", d: "你的本质是“无”。你擅长消去、分解、归零类的魔术，甚至能让自身存在感变得稀薄。但你几乎无法使用任何创造或构筑系魔术，且难以在他人心中留下深刻印象。" },
+    { k: "起源觉醒·[重复]", d: "你的本质是“重复”。你擅长需要反复操作的仪式和持续性魔术，并且能从无数次的失败中汲取经验。但你的思维容易僵化，难以跳出固有的模式去创造新事物。" },
+    { k: "起源觉醒·[流动]", d: "你的本质是“流动”。你对变化有极高的适应性，擅长回避和伪装，如同流水般不被束缚。但这也使你缺乏坚定的立场，容易随波逐流，无法守护真正重要的东西。" },
+    { k: "起源觉醒·[静止]", d: "你的本质是“静止”。你擅长设置结界和防御术式，内心如止水般难以被精神干涉。但你的行动力和爆发力天生较差，总是慢人一步。" },
+    { k: "起源觉醒·[破坏]", d: "你的本质是“破坏”。你天生就适合使用攻击性魔术，并且威力巨大。但你几乎无法使用任何精密或非破坏性的术式，甚至身边的物品也容易被你无意识地损坏。" },
+    { k: "起源觉醒·[救济]", d: "你的本质是“救济”。你无法对他人的苦难坐视不理，在治愈和守护魔术上有极高天赋。但也因此常常将自己拖入险境，是无法拯救所有人的“伪善”的体现。" },
+    { k: "起源觉醒·[记录]", d: "你的本质是“记录”。你拥有过目不忘的记忆力，能快速解析并模仿他人的魔术。但你缺乏原创性，终其一生都可能只是他人的“复写品”。" },
+    { k: "起源觉醒·[病]", d: "你的本质是“病”。你对毒、诅咒和疾病有天生的深刻理解，擅长制作和解除它们。但你的身体也永远被某种顽疾所折磨，比常人更接近死亡。" },
+    { k: "宝石魔术的素养", d: "你天生就懂得如何将魔力储存在宝石中，并以最高效率引爆。学习宝石魔术时有额外加成，但这也意味着你是个天生的“败家子”。" },
+    { k: "伪·空想具现化", d: "劣化版的空想具现化。你能将强烈的个人心象短暂地投射到现实，对一小片区域的物理法则进行微弱扭曲，但极不稳定且消耗巨大。" },
+    { k: "阿特拉斯院的仿制品", d: "你持有一个阿特拉斯院“七大兵器”之一的仿制品。它拥有原型约十分之一的功能，但只能使用一次，且后果未知。" },
+    { k: "黑化体质", d: "你的身体极易被“此世全部之恶”一类的概念污染。这让你对诅咒有极高的抗性，但也更容易吸引来自“外侧”的邪神或黑影的注意。" },
+    { k: "彷徨海的邀请函", d: "你拥有一封一次性的邀请函，可以让你找到并进入魔术师的隐世乐园——彷徨海。这是机遇，也可能是通往与世隔绝的陷阱。" },
+    { k: "直死之魔眼（劣化）", d: "你的眼睛能微弱地看到事物的“死”，但并非清晰的“线”或“点”，而是模糊的“裂痕”。你需要集中精神才能勉强斩断它们，且对大脑负担极大。" },
+    { k: "巴格斯特的祝福", d: "你曾被妖精“黑犬”所祝福，拥有了部分它的权能。你的耐力和追踪能力得到提升，但会周期性地陷入无法抑制的饥饿感。" },
+    { k: "第五魔法的残片", d: "你偶然接触过“魔法·青”的残渣。你无法理解其原理，但你的魔术有时会无视能量守恒，产生微小的、无法解释的奇迹。" },
+    { k: "礼装·月灵髓液", d: "由时钟塔矿石科君主埃尔梅罗开发的自律防御礼装，形态为水银。能根据主人意志变形为盾牌或武器，但有侵蚀使用者心智的风险。" },
+    { k: "圣骸布", d: "一块据说是包裹过圣人的布片。对灵体、恶魔等有强力的驱散和束缚效果，但对物理攻击无效。" },
+    { k: "魔眼·束缚", d: "黄金级的魔眼。目光所及之处，能对目标施加“无法动弹”的强制概念，但对拥有强大魔力抗性的对手效果会减弱。" },
+    { k: "代行者的训练", d: "你接受过圣堂教会代行者的基础训练，精通黑键投掷和洗礼咏唱。这让你在面对非人存在时更具优势，但也让你被魔术协会所警惕。" },
+    { k: "炼金术（赫尔墨斯派）", d: "你师从时钟塔的炼金术师，专精于物质变换与人造人（Homunculus）的制造。你相信万物皆可被解析与再构。" },
+    { k: "投影魔术", d: "你掌握了基础的投影魔术，能够复制并实体化你理解构造的物品。但投影物是空心的，且会因“世界的修正”而迅速消失。" },
+    { k: "元素亲和·风", d: "你与“风”元素有极高的亲和力，学习风系魔术事半功倍，并能通过风感知周围环境。" },
+    { k: "元素亲和·火", d: "你与“火”元素有极高的亲和力，这让你在使用攻击性魔术时威力倍增，但也让你性格急躁易怒。" },
+    { k: "直感 (C)", d: "在战斗中，能以第六感预知对自己最有利的展开。相当于一种有限的未来视，能规避危险，但等级不高时容易被误导。" },
+    { k: "心眼（真） (B)", d: "通过后天锻炼和战斗经验，在绝境中冷静分析局势、打破僵局的能力。是战斗智慧的体现，而非超能力。" },
+    { k: "魔力放出 (A)", d: "将庞大的魔力直接用于强化身体能力的技术。无论是攻击、防御还是移动，都能获得爆发性的提升。" },
+    { k: "卢恩魔术", d: "掌握了北欧的古老文字魔术。能够通过刻印卢恩符文发动各种效果，如强化、结界、索敌等。" },
+    { k: "高速神言 (C)", d: "无需连接魔术回路，仅通过语言就能启动魔术的能力。C级可以省略一工程以下的魔术咏唱。" },
+    { k: "魔术·Gandr", d: "源自北欧神话的诅咒术式（并非实体礼装）。通过手指指向目标发动，击中目标会使其身体状况恶化，俗称“Gandr射击”。" },
+    { k: "强化魔术的极致", d: "你对“强化”这一基础魔术的理解登峰造极，能够强化物体的本质，使其发挥出远超常理的性能。" },
+    { k: "魔眼·魅惑", d: "宝石级的魔眼。与你对视的人会不受控制地对你产生好感，意志薄弱者甚至会服从你的简单命令。" },
+    { k: "动物对话 (D)", d: "能够理解低等动物的语言和情感。虽然无法命令它们，但可以与它们进行简单的交流，获取情报。" },
+    { k: "礼装·Azoth剑", d: "魔术师之间传承的仪式用短剑，本身威力不大，但储存有一定魔力，是施展魔术的优秀辅助礼装。" },
+    { k: "魔术刻印（移植）", d: "你被移植了一个衰败家系的魔术刻印。其中包含了数代人的魔术知识，但排异反应会周期性地让你感到剧痛。" },
+    { k: "人工天线", d: "你的身体被改造过，能够像天线一样高效地从外界汲取魔力（Mana），在大源魔力浓厚的地区战斗力倍增。" },
+    { k: "肯主任的讲义", d: "你拥有埃尔梅罗教室的秘传讲义副本，其中系统性地记录了现代魔术的各项理论，能让你在学习魔术时少走很多弯路。" },
+    { k: "死灵魔术（Witchcraft）", d: "你学习的是偏向诅咒和草药学的“魔女”式魔术，而非操纵尸体的“Necromancy”。你擅长制作各种效果的灵药。" },
+    { k: "固有时制御（卫宫家）", d: "通过加速或减慢自身时间的流动，实现超高速战斗或规避攻击。但对身体和灵魂的负荷极大，是双刃剑。" },
+    { k: "礼装·黑键", d: "圣堂教会代行者的标准武装。是经过魔术处理的投掷剑，对灵体有特效，刀身长度可以根据使用者的意愿伸缩。" },
+    { k: "魔眼·歪曲", d: "宝石级的魔眼，能够“扭曲”万物的概念。你可以将坚固的钢铁变得像布一样柔软，或将一条直线扭曲成螺旋。能力强大但极难控制。" },
+    { k: "体质·吸血冲动", d: "你拥有微弱的吸血鬼血统，身体能力高于常人，并拥有自我恢复能力。但每月必须吸食一次血液，否则会陷入虚弱。" },
+    { k: "召唤学（基础）", d: "你掌握了召唤学的基础，能够召唤并役使一些低等的灵体或元素灵，但无法进行英灵召唤。" },
+    { k: "礼装·概念武装（仿）", d: "一件能够对特定“概念”产生干涉效果的武器仿制品。例如，“对不死者特效”、“斩断契约”等，效果较弱。" },
+    { k: "幸运 (E)", d: "你的运气非常差，总是被卷入各种麻烦事件中。但俗话说“Lancer死了”，也许在绝境中这会成为一种另类的护身符。" },
+    { k: "单独行动 (C)", d: "即使没有御主供给魔力，也能在现世停留一天。这让你在脱离组织或御主后仍有一定的自保能力。" },
+    { k: "中国拳法", d: "你修习过八极拳、形意拳等中国武术，并将其与魔力运行相结合，形成了独特的战斗风格。" },
+    { k: "阿瓦隆的苹果", d: "你吃过一颗来自理想乡阿瓦隆的苹果。你的恢复能力和魔力亲和性得到了永久提升。" },
+    { k: "礼装·第五架空要素", d: "以“以太”为基础，模拟出不存在的“第五架空元素”的礼装。可以用来发动一些违反常规属性的奇迹，但消耗巨大。" },
+    { k: "工房建造", d: "你擅长建立自己的魔术工房。在工房内，你的魔术效果会得到增幅，并且可以设置各种陷阱和结界。" },
+    { k: "人体改造（Caster式）", d: "你对用魔术改造人体有一定心得，能够为自己或他人进行小幅度的能力强化改造。" },
+    { k: "黄金律 (C)", d: "身体的黄金比例，也指获得财运的宿命。你从不为金钱所困，总有办法搞到活动资金。" },
+    { k: "气息遮断 (D)", d: "能够遮断自身气息，让敌人难以察觉。虽然不适合潜入，但在战斗中突然消失或偷袭时非常有效。" },
+    { k: "礼装·魔力棱镜", d: "能将一种属性的魔力折射、转换为另一种属性的小型棱镜。虽然转换效率不高，但在关键时刻能派上用场。" },
+    { k: "魔眼·未来视", d: "能够看到未来的可能性片段。但未来并非固定，你看到的只是无数可能性中的一种，过度依赖会被未来所束缚。" },
+    { k: "人造人（Homunculus）", d: "你本身就是一名被制造出来的人造人。你的寿命很短，但拥有远超常人的魔术回路和某一方面的特化能力。" },
+    { k: "神性 (E-)", d: "你的血脉中混有极其稀薄的神之血。这让你拥有微弱的魔力抗性，但也让你更容易被“弑神”属性的攻击所伤。" },
+    { k: "礼装·宝石剑泽尔里奇（设计图）", d: "你拥有第二魔法使的杰作——宝石剑的设计图。虽然以你的能力无法再现，但研究它能让你对“多元宇宙”有更深的理解。" },
+    { k: "战斗续行 (B)", d: "即使受到濒死的重伤也能继续战斗，拥有顽强的生命力。只要不是决定性的致命伤，就能存活下来。" },
+    { k: "音乐魔术", d: "你擅长通过演奏乐器来施展魔术，能够通过旋律对人的精神进行干涉，或引发小规模的物理现象。" },
+    { k: "黑魔术（Voodoo）", d: "你学习的是加勒比地区的巫毒魔术，擅长制作人偶和使用“灵”进行诅咒或守护。" },
+    { k: "魔眼·石化", d: "蛇发女妖的魔眼。能将魔力等级在C以下的生物直接石化，对高等级目标也能造成“重压”和“迟缓”效果。" },
+    { k: "礼装·万能钥匙", d: "一把可以打开任何“被锁住”的物理门扉的钥匙。但无法打开魔术结界或概念性的“锁”。" },
+    { k: "自我改造 (C)", d: "能够将其他生物的肉体和能力吸收、融合到自己身上，从而不断进化。是一种踏上非人之路的技能。" },
+    { k: "天体科魔术", d: "你属于时钟塔的阿尼姆斯菲亚（Animusphere）科，擅长通过观测星辰来进行占卜和大规模的仪式魔术。" },
+    { k: "无毁的湖光（仿）", d: "一把模仿了某位骑士圣剑的魔剑。它不会毁坏，并且能将持有者获得的魔力转化为攻击力。" },
+    { k: "投影装填", d: "投影魔术的亚种，将投影出的武器作为一次性的“弹药”发射出去，威力等同于C级宝具，俗称“幻想崩坏”。" },
+    { k: "魔眼·因果律操作（微）", d: "极罕见的魔眼。能对微小事件的因果进行篡改，例如“让本该射偏的子弹命中”，但每次使用都会积累“世界的债务”。" },
+    { k: "礼装·自我封印·暗黑神殿", d: "用于束缚自身强大力量或魔眼的制御礼装。平时压制你的力量，但在解开时能爆发出惊人的威力。" },
+    { k: "勇猛 (B)", d: "能够无效化威压、混乱、迷惑等精神干涉。在格斗战中，能让自己的攻击力得到提升。" },
+    { k: "千里眼 (C)", d: "超常的视觉能力。能够捕捉到远方或高速移动的物体，甚至能进行一定程度的透视。" },
+    { k: "降灵术", d: "你擅长将灵体（包括英灵的侧面）凭依到自己或他人身上，从而暂时获得其能力。是一种高风险的技术。" },
+    { k: "礼装·伪臣之书", d: "能够与没有御主的从者签订临时契约的书本。虽然能指挥从者，但魔力供给效率低下。" },
+    { k: "动物灵附体", d: "你的家族与特定的动物灵签订了契约，你可以在战斗中借用动物灵的力量，使自己兽化，身体能力大幅提升。" },
+    { k: "魔眼·时间感知", d: "能让自己的主观时间变慢，从而在高速战斗中看清对手的动作。相当于一种精神层面的“固有时间制御”。" },
+    { k: "以太块", d: "你能够将以太（第五架空要素）塑造成块状并投掷。虽然是基础魔术，但你的熟练度极高，威力堪比炮弹。" },
+    { k: "礼装·幻想铁线", d: "由特殊合金和魔力构成的极细钢丝，可以用于设置陷阱、束缚敌人或进行精密切割。" },
+    { k: "收藏家", d: "你对收集魔术礼装有异常的执着和天赋，总能找到各种珍奇的道具，并且能很快掌握它们的使用方法。" },
+    { k: "无貌之王", d: "你拥有能够自由改变自己外貌和声音的技能，甚至能模仿他人的魔力波动。是顶级的伪装能力。" },
+    { k: "咒腕", d: "你的手臂被寄宿了恶魔的咒腕。它能伸长并扭曲，发动必中的咒杀攻击，但使用时会侵蚀你的生命。" },
+    { k: "礼装·起源弹", d: "你拥有某位魔术师出售的十枚用肋骨磨成粉，混入水银制成的特殊子弹。击中魔术师会使其起源暴走，从而从内部破坏其魔术回路。" },
+    { k: "炼金术（阿特拉斯院）", d: "你属于分割思考、高速演算的阿特拉斯院。你不依赖外界大源魔力，而是通过肉体小源计算未来的所有可能性并“固定”最佳结果来进行战斗。" },
+    { k: "贫者的见识", d: "能够看破对手的性格和属性，识破花言巧语。在与人交涉时不会被欺骗。" },
+    { k: "礼装·穿刺之棘", d: "一把布满倒刺的短枪，被其刺伤后，伤口会不断扩大并难以治愈。" },
+    { k: "怪力 (C)", d: "暂时性地增幅筋力。源于魔物或幻想种的特性，使用时会让你的一部分身体产生兽化特征。" },
+    { k: "魔术抗性 (D)", d: "对魔术有一定程度的抵抗力。能够将D级以下的魔术直接无效化。" },
+    { k: "影之国血统", d: "你拥有影之国女王的血统，天生就精通枪术和卢恩魔术，并对死亡有特殊的感知。" },
+    { k: "湖之妖精的祝福", d: "你受到了湖之妖精的祝福，水属性亲和力极高，并能在水边缓慢治愈伤势。且可以站在水面之上" },
+    { k: "太阳的恩惠", d: "你可能与某位太阳神有关，在白天时身体能力和魔力恢复速度会得到显著提升。但在黑夜或日食期间，你会陷入虚弱。" },
+    { k: "伽蓝之堂", d: "你的起源觉醒后变得“空洞”，这让你能轻易容纳和学习任何知识与能力，但你本身没有任何特长和欲望，像一个等待被填满的空虚容器。" },
+    { k: "埋葬机关预备役", d: "你被第七圣典所记录，是埋葬机关的候补成员。你拥有狩猎异端的知识和部分权限，但也被教会严格监视，人生无法自由。" },
+    { k: "魔术协会的封印指定", d: "你的才能或研究成果被时钟塔认定为“对神秘保护有害”，被列为封印指定执行者追捕的对象。你很强大，但也从此活在无尽的逃亡中。" },
+    { k: "二十七祖的因子", d: "你体内混有死徒二十七祖中某一位的微弱因子，拥有其权能的劣化版（如不死性、高速思考等），但也会被其本性（如吸血冲动、残虐性）所影响。" },
+    { k: "元素亲和·地", d: "你与“地”元素有极高的亲和力，防御和结界类魔术效果倍增，但行动相对迟缓。" },
+    { k: "元素亲和·水", d: "你与“水”元素有极高的亲和力，擅长治愈、变形和防御魔术，性格也如水般柔和。" },
+    { k: "元素转换", d: "你拥有罕见的“架空元素”属性，能够自由转换四大元素的属性，让你的魔术变幻莫测。" },
+    { k: "植物科魔术", d: "你属于时钟塔的尤米娜（Yumina）科，擅长操纵植物进行战斗或制作各种魔药，专精于魔术植物的培育、魔药学以及部分炼金术的分支。" },
+    { k: "埃及神代魔术", d: "你传承了古埃及的魔术基盘，擅长诅咒、使役灵兽和制作守护符。你的魔术在现代魔术体系中显得异质而强大。" },
+    { k: "卡巴拉", d: "你学习的是源于犹太秘术的魔术体系，通过“生命之树”图谱来解析世界、创造魔像（Golem）或设置天使级结界。" },
+    { k: "阴阳道", d: "你掌握了日本的阴阳道，擅长占卜、符咒、式神使役和风水结界，对东方的灵体有很强的克制力。" },
+    { k: "巴瑟梅罗的血统", d: "你拥有时钟塔君主·巴瑟梅罗的血脉，天生拥有高质量的魔术回路和对“至高”的追求，能轻易驾驭强大的魔术礼装。" },
+    { k: "魔道元帅的印记", d: "你曾得到过魔道元帅泽尔里奇的指点，虽然没学到魔法，但对“平行世界干涉”有了一定的抗性和理解。" },
+    { k: "魔眼·解析", d: "黄金级的魔眼，能够快速解析魔术术式的构成和魔力流动。是学者和技师梦寐以求的能力。" },
+    { k: "魔眼·燃烧", d: "宝石级的魔眼，能将视线汇聚之处的魔力点燃，引发小规模的火焰或爆炸。对魔术结界有特效。" },
+    { k: "魔眼·记忆", d: "黄金级的魔眼，能够读取物品上残留的“记忆”，回溯其过去的景象。对活物使用则负担极大。" },
+    { k: "魔眼·静谧", d: "宝石级的魔眼，你的视线能平息他人的负面情绪，如愤怒、恐惧，对精神干涉类魔术有防御效果。" },
+    { k: "心眼（伪） (A)", d: "在修行和锻炼的尽头，达成的洞察力。即使在绝境中也能保持冷静，并以“第六感”找出活路。是真正的天启。" },
+    { k: "重整旗鼓 (C)", d: "脱离战斗后，能让不利的战况和自身状态得到重置的能力。C级可以消除大部分负面效果。" },
+    { k: "领导力 (D)", d: "指挥团队的天生才能。D级足以领导一个小队，能提升同伴的士气和战斗力。" },
+    { k: "骑乘 (B)", d: "能够熟练驾驭各种坐骑。B级可以驾驭现代交通工具和大部分幻想种。" },
+    { k: "礼装·自动书记人偶", d: "一具能自动记录、整理信息，并进行简单魔术辅助演算的小型人偶。是你的移动工房和秘书。" },
+    { k: "礼装·空间收纳盒", d: "一个内部被施加了空间魔术的盒子，可以存放远超其体积的物品。但无法存放活物。" },
+    { k: "礼装·记忆读取银针", d: "能刺入他人大脑，读取其表层记忆的危险礼装。使用不当会导致目标变成白痴。" },
+    { k: "礼装·人偶义肢", d: "你的部分身体被替换为苍崎橙子制作的高性能人偶义肢，拥有远超常人的力量和精密性，并内置了简单的魔术机构。" },
+    { k: "合成兽（Chimera）", d: "你的身体被深度改造，融合了多种魔兽的因子，获得了多种能力（如飞行、再生、毒液），但也失去了大部分人性。" },
+    { k: "圣人遗骨", d: "你的体内被植入了某位圣人的遗骨，这让你拥有了对恶魔、吸血鬼的强大抗性，并能使用微弱的“秘迹”。" },
+    { k: "精灵种血统", d: "你拥有稀薄的精灵血统，对大自然有天生的亲和力，能看懂“妖精文字”，并能使用一些自然系的魔术。" },
+    { k: "神代神秘携带者", d: "你的血脉或灵魂中寄宿着某种来自神代的诅咒或恩惠，这让你拥有某种异质的能力（如微弱的神代魔术），但也会被其反噬，身体或精神有异于常人之处。" },
+    { k: "南美咒术", d: "你使用的是基于活祭和通灵的南美原始咒术，效果诡异且威力巨大，但与现代魔术体系格格不入，容易被视为异端。" },
+    { k: "诅咒科魔术", d: "你属于时钟塔的吉格马克（Jigmac）科，专精于各种诅咒，无论是迟效性的恶毒诅咒还是速效性的战斗咒术都信手拈来。" },
+    { k: "创造科魔术", d: "你属于时钟塔的巴琉耶雷塔（Valualeta）科，你将魔术与艺术视为一体，常以绘画、雕塑等美学形式来构筑魔术或制作武装。" },
+    { k: "传承科魔术", d: "你属于时钟塔的布里希桑（Brishisan）科，致力于守护和传承古老的神秘，你对神代魔术和古代遗物有很深的了解。" },
+    { k: "法政科魔术", d: "你属于时钟塔的巴瑟梅罗科。作为时钟塔的‘警察’与特权阶级，你负责肃清异端、维持神秘的隐匿，擅长以极其正统且压倒性的暴力魔术碾碎一切违规者" },
+    { k: "礼装·迎击武装", d: "一件能对特定攻击自动做出反应的防御礼装，例如“自动格挡飞行道具”、“自动展开魔力护盾”等。" },
+    { k: "礼装·痛觉屏蔽", d: "一件能暂时屏蔽身体痛觉的礼装，让你在重伤时也能保持战斗力。但过度使用会导致身体因不知损伤而崩溃。" },
+    { k: "礼装·魔力弹夹", d: "能预先储存大量魔力，并在战斗中快速补充使用者魔力的道具。相当于魔术师的“备用电池”。" },
+    { k: "礼装·替身人偶", d: "一个能替你承受一次致命攻击的人偶。发动后人偶会毁灭，并将你传送到附近的安全位置。" },
+    { k: "礼装·真实之貌", d: "一面能看破幻术、伪装和气息遮断的镜子。对高等级的隐藏能力效果会减弱。" },
+    { k: "无念之拳", d: "一种将精神放空，完全凭借本能和经验进行战斗的武术境界。能有效对抗依赖预判和直感的敌人。" },
+    { k: "双貌塔的密使", d: "你曾为时钟塔的情报机构“双貌塔”工作，精通情报收集、潜入和暗杀技术。" },
+    { k: "秘仪裁示局", d: "你是圣堂教会下属“秘仪裁示局”的成员，负责鉴定圣遗物和裁定“奇迹”，拥有丰富的宗教和神秘学知识。" },
+    { k: "代偿魔术", d: "你擅长使用“以物易物”的代偿魔术，通过献出自己的某些东西（如视力、记忆、寿命）来发动强大的奇迹。" },
+    { k: "结界师", d: "你对结界魔术有极高的天赋，能布置出覆盖整个城市的大结界，或是在方寸之间创造出隔绝世界的异空间。" },
+    { k: "符文大师", d: "你的卢恩魔术已臻化境，能够组合复数的卢恩符文，创造出接近神代魔术效果的“原初卢恩”。" },
+    { k: "幻想种召唤", d: "你的召唤学超越了基础，能够与特定的幻想种（如狮鹫、独角兽）签订契约，并在战斗中召唤它们协助。" },
+    { k: "魔剑使", d: "你并非投影，而是真正持有一把拥有自我意识和强大能力的“魔剑”。你与剑是伙伴，但也可能被其意志所吞噬。" },
+    { k: "圣剑使", d: "你被某把“圣剑”所选中，能够发挥其神圣的力量。你对邪恶的存在有强大的杀伤力，但也受到剑的戒律所束缚。" },
+    { k: "傀儡师", d: "你擅长操纵人偶进行战斗，你的战斗力取决于你人偶的数量和质量。本体通常隐藏在幕后，极为安全。" },
+    { k: "炼金炸弹客", d: "你将炼金术用于制作各种效果的炸弹，如水银炸弹、魔力吸收炸弹、概念迟缓炸弹等，是战术大师。" },
+    { k: "精神入侵者", d: "你擅长潜入他人的精神世界，读取记忆、植入暗示或破坏其心智。是无声的刺客，但也极易在精神世界中迷失。" },
+    { k: "神明代理", d: "你被某个衰落的神明选为代理人，能够在付出代价后，有限地使用其部分权能。" },
+    { k: "死灵魔术（Necromancy）", d: "你学习的是操纵尸体和灵魂的“通灵术”，能够将死者作为士兵或情报源来使役。这是被教会视为禁忌，但在时钟塔属于合法研究领域的技术。" },
+    { k: "血之伯爵", d: "你的家族传承了弗拉德三世的穿刺之术，能从身体中伸出无数的桩子进行攻击和防御。" },
+    { k: "未来观测", d: "你有极高精度的未来视，能看到确定的“未来结果”。这让你能规避死亡，但也让你的人生失去了所有惊喜和未知。" },
+    { k: "存在悖论", d: "你的存在本身就是一个矛盾体，例如“活着但却在腐朽”。这让你拥有一些无视常理的能力，但也让你自身的存在极不稳定，容易被世界修正。" },
+    { k: "猎食者的直觉", d: "你对“弱肉强食”的法则有深刻的理解，能够轻易看穿他人的杀意、恐惧和弱点，并找出最有效率的捕猎方法。" },
+    { k: "痛觉复写", d: "你能够让敌人已经治愈的伤口“记忆”住疼痛，即使身体完好无损，也会持续感受到剧痛的折磨。" },
+    { k: "灵体脱壳", d: "你拥有脱离肉体的“灵体飞行”能力，可以从高空俯瞰城市，进行侦察。但灵体状态下很脆弱。" },
+    { k: "记忆录音", d: "你能够“收集”他人的记忆，并将其储存在特定物品中。你也能将这些记忆“播放”给别人看。" },
+    { k: "伪神之书", d: "你持有一本用人皮制成的魔导书，能够召唤并役使大量海魔。但长期使用会严重扭曲使用者的精神。" },
+    { k: "统率力 (B)", d: "并非后天的技巧，而是天生的领袖气质。B级足以领导一个国家，让人们不由自主地追随你。" },
+    { k: "炼金术（贤者之石）", d: "你的炼金术研究触及了终极目标——贤者之石。你拥有一个不完整的“石头”，能让你进行有限的“等价交换”和灵魂炼成。" },
+    { k: "对魔力 (B)", d: "B级足以将三节以下的魔术咏唱无效化，即使是大魔术、仪礼咒法也难以伤害到你。" },
+    { k: "圣杯的残渣", d: "你曾沐浴在圣杯泄露的魔力中，身体被其改造。你的魔力总量大幅增加，但身体也留下了无法治愈的“孔”。" },
+    { k: "妖精眼", d: "能看穿谎言，并将无法用数值表示的抽象概念（如“运气”、“好感度”）视觉化的眼睛。但无法看穿发自真心的欺骗。" },
+    { k: "教会骑士团", d: "你曾是圣堂教会下属骑士团的一员，精通对魔物的剑术和团队作战，并拥有祝福过的甲胄。" },
+    { k: "魔术回路·异质", d: "你的魔术回路并非正常形态，而是像“植物”或“机械”一样，这让你在特定领域的魔术上有超常表现，但也限制了你的泛用性。" },
+    { k: "魔力过敏症", d: "你的身体对魔力有强烈的排异反应，无法正常使用魔术。但作为代价，你对魔力异常敏感，能轻易察觉到隐藏的魔术师或结界。" },
+    { k: "神话礼装", d: "你拥有一件在神代由神明或传说中的工匠打造的礼装，其性能远超现代礼装，甚至接近宝具的领域。" },
+    { k: "概念礼装·天之衣", d: "一件能无效化大部分诅咒和概念干涉的防御礼装。但对纯粹的物理攻击防御力不高。" },
+    { k: "神域剑术·终之太刀", d: "已踏入神域的剑之绝技。此斩击并非为了“切断”肉体，而是为了斩断目标的“存在概念”。被此剑斩中，伤口不会流血，而是存在本身会从世界的记录中被抹消，是抵达“空”之境界的一剑。" },
+    { k: "神域枪术·穿界", d: "已踏入神域的枪之绝技。此枪无视距离的概念，在枪尖锁定目标的瞬间，因果便已决定“命中”。枪身并非穿越空间，而是将“起点”与“终点”直接相连，是无法闪避、无法格挡的必中之刺。" },
+    { k: "神域枪术·千之命运", d: "已踏入神域的枪之绝技。一枪刺出，便同时衍生出一千种“命中”的因果，每一道枪影都是一个确定的未来。除非能同时否定这一千种命运，否则必然会被其中一道真实之枪所贯穿。" },
+    { k: "燕返（亚种）", d: "模仿传说中剑豪宝具的斩击。通过超高速的剑闪，在同一时间点从三个方向斩出无视物理法则的“同时斩击”，形成一个无法回避的囚笼。但作为亚种，对使用者的负担极大，且无法达到原版的“多重次元曲折现象”。" },
+    { k: "八极拳（魔术改良）", d: "将中国拳法与魔术回路的运行相结合的武技。每一击都伴随着魔力爆发，能以“寸劲”的形式将魔力打入敌人体内，从内部破坏其脏器或魔术回路。" },
+    { k: "浸透劲", d: "一种特殊的发力技巧，能够让攻击的劲力无视物理防御，直接渗透到目标的内部。即使对方穿着厚重的铠甲，也能对其内脏造成伤害。" },
+    { k: "缩地（武术）", d: "并非魔术，而是纯粹凭借步法、呼吸法和身体运用达到超高速移动的武术境界。在他人眼中看来，就像是缩短了空间的距离。" },
+    { k: "无明三段突", d: "将通常只能刺出一次的突刺，在同一时间点、同一位置上，以无视物理惯性的方式连续击出三次。第一击撕开防御，第二击扩大伤口，第三击贯穿核心，是必杀的刺击。" },
+    { k: "流水之太刀", d: "一种专注于防御和反击的剑术流派。如同流水一般卸开、格挡、闪避敌人的所有攻击，并能在对方露出破绽的瞬间，以最小的动作施以致命反击。" },
+    { k: "重斧碎甲", d: "专为破坏而生的斧术。舍弃了所有技巧，将全部力量和魔力集中于一点，每一次挥击都以粉碎敌人的铠甲、盾牌、结界为唯一目的。" },
+    { k: "双匕之舞", d: "使用双短剑的战斗技巧，如同舞蹈般华丽而致命。通过高速的移动和变幻莫测的攻击角度迷惑敌人，在交错的瞬间割裂其要害。" },
+    { k: "兽性解放", d: "通过魔术或血脉，暂时解放体内潜藏的野兽本能。身体能力会得到爆发性提升，痛觉变得迟钝，但理性也会随之减弱，甚至有失控的风险。" },
+    { k: "魔力硬化", d: "强化魔术的应用技巧，将高密度的魔力覆盖在皮肤表面，使其硬度瞬间超越钢铁。是魔术师在近战中用于防御或增强打击力的常用手段。" },
+    { k: "符文之刃", d: "将卢恩符文预先刻印在武器上，在战斗中通过简短的言灵激活。可以瞬间发动“锐化”、“火焰”、“冻结”、“追踪”等多种效果。" },
+    { k: "以太冲击", d: "将以太块在手心或武器前端凝聚，在接触到敌人的瞬间引爆，造成零距离的魔力爆炸。简单粗暴但威力巨大。" },
+    { k: "血液结界（自伤）", d: "以自己的血液为媒介，在身体周围展开小型的防御或束缚结界。虽然咏唱极短，但每次使用都会消耗自身的生命力。" },
+    { k: "不愈之伤", d: "通过诅咒或特殊的武器，对敌人造成无法被常规治愈魔术或自愈能力所恢复的伤口。除非解除诅咒，否则伤口会持续流血并恶化。" },
+    { k: "概念捕缚", d: "使用附有“束缚”概念的武器（如锁链），一旦命中，不仅是束缚敌人的肉体，更是束缚其“行动”的概念，使其难以挣脱。" },
+    { k: "因果切断之击", d: "一种高度神秘性的攻击，其目的并非杀伤，而是切断目标身上的某种“因果联系”，例如切断魔术师与使魔的契约，或暂时切断作用于其身上的强化魔术。" },
+    { k: "骨骼再编", d: "通过魔术改造，可以自由地让自己的骨骼伸长、变形或增殖，从而在近战中发动出人意料的攻击，例如从手臂中弹出骨刃，或让脊椎化为骨鞭。" },
+    { k: "杀气感知", d: "对“杀意”有极其敏锐的直觉。能够提前感知到敌人的攻击意图和攻击方向，即使是气息遮断也难以完全隐藏杀气。" },
+    { k: "武器的共鸣", d: "能够理解武器“感情”的特殊体质。能以最快速度掌握任何武器的使用方法，并能最大限度地发挥出武器本身蕴含的神秘。" },
+    { k: "一击决胜", d: "将自己所有的魔力、体力、甚至生命力都灌注于一次攻击中，以求必杀的舍身之技。使用后，无论成功与否，使用者都会陷入极度的虚弱状态。" },
+    { k: "武器格挡（A++）", d: "将单纯的格挡技巧磨炼至极致后产生的异能。已经不再是“挡住攻击”，而是“否定攻击”的境界。甚至能够格挡无形的魔术或概念性攻击。" },
+    { k: "不动如山", d: "一种特殊的防御架势，将重心与大地相连，大幅提升自身的防御力和抗冲击能力。摆出此架势后，极难被击退或击倒，但机动性会大幅下降。" },
+    { k: "受流·天守", d: "一种高级的卸力技巧，能够将来袭的攻击（包括物理和魔术）的力量流向改变，使其偏离原本的轨道，甚至可以将其反弹给攻击者。" },
+    { k: "心眼（真） (A)", d: "通过无数次修罗场般的战斗经验，培养出的超凡洞察力。能在绝境中保持冷静，分析战况，并从千万种可能性中找出那唯一的“活路”。" },
+    { k: "战斗续行 (A)", d: "拥有异常顽强的生命力，即使身负足以致命的重伤也能继续战斗。只要不是心脏或大脑被彻底破坏，就不会轻易停下活动。" },
+    { k: "基础科魔术", d: "你属于时钟塔的密斯提亚（Mystile）科，由特兰贝里奥派掌管。你专注于全体魔术的共通基础理论，魔术地基极其扎实，泛用性极强。" },
+    { k: "个体基础科魔术", d: "你属于时钟塔的索罗内亚（Solonea）科。专注于魔术师个体差异的研究，对魔术回路的开发和异化改造有独到见解。" },
+    { k: "降灵科魔术", d: "你属于时钟塔的尤利菲斯（Eulyphis）科。正统的通灵术研究者，擅长召唤灵体、降灵术以及英灵召唤的相关秘仪。" },
+    { k: "矿石科魔术", d: "你属于时钟塔的基修亚（Kischur）科，由埃尔梅罗派掌管。精通宝石魔术、矿物炼成以及将魔力注入无机物的流体操作技术。" },
+    { k: "动物科魔术", d: "你属于时钟塔的奇美拉（Chimera）科。致力于研究魔兽、幻想种的生态以及使魔的培养，甚至能进行跨物种的融合实验。" },
+    { k: "考古科魔术", d: "你属于时钟塔的梅亚斯提亚（Meluastea）科。不问俗世，沉迷于发掘古老魔术基盘和神代遗迹，掌握许多失传的古代魔术知识。" },
+    { k: "现代魔术科", d: "你属于时钟塔的诺利吉（Norwich）科。致力于研究百年内诞生的现代神秘，虽然缺乏神代底蕴，但擅长将魔术与现代科技结合。" },
+    { k: "龙之因子", d: "你体内沉睡着幻想种顶点的“龙”之因子。魔力生成量如同炉心般庞大，但容易受到“对龙”属性武器的致命克制。" },
+    { k: "鬼之混血", d: "你拥有东洋“鬼”的稀薄血脉。天生拥有骇人的怪力与强韧的肉体，但情绪容易失控，被激发血性时会无视痛觉。" },
+    { k: "妖精乡的迷途者", d: "你曾在无意间踏入过妖精领域并生还。你的时间流逝变慢，对现代魔术的抗性极高，但常有脱离现实的虚无感。" },
+    { k: "水银之血", d: "你的血液被特殊的炼金术改造，如同水银般沉重且具有剧毒。你能自由操纵自己的血液进行攻防，但寿命大幅缩短。" },
+    { k: "虚数属性", d: "你的魔术属性是极为罕见的“虚数”。你的魔术在物理层面没有直接破坏力，但在处理灵魂、灵体或干涉空间概念时有奇效。" },
+    { k: "以太宇宙体质", d: "你的肉体构成异于常人，更适应真以太环境。在神代魔力浓度极高的地方如鱼得水，但在现代魔力枯竭的环境会感到窒息。" },
+    { k: "思想盘连线", d: "你连接着东洋魔术世界的“思想盘”。能够使用区别于西洋魔术基盘的“思想魔术”，发动极快且借力于大地。" },
+    { k: "神言残响", d: "你的发声器官异于常人，能够发出近似于“神代语言”的音节。咏唱魔术时威力翻倍，但发音错误会严重损伤声带。" },
+    { k: "直系弟子（魔女）", d: "你曾是某位活在现代的“魔女”（如苍崎青子或有珠）的记名弟子。虽然没学全，但你的战斗风格异常狂放且破坏力惊人。" },
+    { k: "灵子转移适应性", d: "你的存在（灵魂形态）极其稳定，能够承受灵子转移（Rayshift）的拉扯，是罕见的能够进行时间旅行的御主候补。" },
+    { k: "异星神眷属（微）", d: "你曾被外侧的某种“东西”注视过。你的魔力带有污染性，对地球的原生生命有微弱的克制，但容易被抑止力抹杀。" },
+    { k: "抑止力代行者（临时）", d: "你在某个节点被阿赖耶识选中。当你为了人类存续而战时，所有基础能力会获得世界级加成；平时则只是个凡人。" },
+    { k: "毒之躯", d: "你的肉体自幼浸泡在剧毒中。你的体液、甚至呼吸都带有致命毒性。你对一切毒素免疫，但也无法轻易触碰他人。" },
+    { k: "魔眼·透视 (C)", d: "能够看穿物理障碍，看到墙壁后方的事物或隐蔽的魔术回路。对魔力密集的结界效果不佳。" },
+    { k: "魔眼·幻觉 (C)", d: "与你对视的瞬间，能让对方产生短暂的视觉或听觉错乱。在白刃战中能制造致命的破绽。" },
+    { k: "魔眼·掠夺 (B)", d: "黄金级。注视目标时，能微量吸收对方的魔力或生命力补充自身。视线接触时间越长效果越强。" },
+    { k: "魔眼·冰冻 (B)", d: "黄金级。目光所及之处的热量会被强行剥夺。可以瞬间冻结水面，或让敌人的关节因极寒而僵硬。" },
+    { k: "魔眼·破幻 (A)", d: "宝石级。能够看穿一切幻术、伪装和低级别的空间扭曲。在你眼前，大部分隐秘魔术都无所遁形。" },
+    { k: "魔眼·重压 (B)", d: "黄金级。对视线内的目标施加概念上的“重力”。能让敏捷的敌人变得迟缓，甚至将脆弱者压趴在地。" },
+    { k: "魔眼·强制 (A)", d: "宝石级。以言灵结合魔眼，强制命令对方执行你的语言。意志力低于一定程度的敌人无法反抗。" },
+    { k: "魔眼·死灵感知 (C)", d: "被动生效的魔眼。能够清晰地看到灵魂、死气和幽灵的残响，是探索凶宅和墓地的利器。" },
+    { k: "魔眼·预知梦 (D)", d: "无法主动控制。在睡眠时偶尔会看到与自己相关的未来片段，醒来后记忆会变得模糊。" },
+    { k: "魔眼·复写 (A)", d: "宝石级。能够将看过的魔术术式瞬间复制到自己的脑海中。但如果魔力属性不符，依然无法使用。" },
+    { k: "宗和的心得 (B)", d: "对于同一对手重复使用同样的招式，命中精度也不会下降的特殊技能。敌人无法从你的攻击模式中学习并适应。" },
+    { k: "无我境界 (A)", d: "摒弃一切杂念和感情，让肉体自动应对攻击。能够无效化一切迷惑、魅惑等针对精神的干涉。" },
+    { k: "呼吸法 (B)", d: "古武术或剑客的特殊呼吸节奏。能在战斗中快速恢复体力，并在瞬间爆发出超越肉体极限的筋力。" },
+    { k: "气配感知 (B)", d: "能够察觉周围数公里内的魔力反应和生命气息，相当于人肉雷达，能有效防备暗杀者的偷袭。" },
+    { k: "道具作成 (C)", d: "具备制作带有魔力的器具的才能。虽然无法制作宝具级的礼装，但量产恢复药剂和低级符咒不在话下。" },
+    { k: "阵地作成 (C)", d: "具备建造对自身有利的阵地“工房”的才能。在工房内，你的魔力恢复和魔术威力都会得到提升。" },
+    { k: "剑术 (A)", d: "已经达到了现代剑客的巅峰。即使不使用魔力，仅凭剑技也能与下级使魔或劣化的死徒周旋。" },
+    { k: "枪术 (A)", d: "精通长柄武器的战斗技巧。擅长控制距离，能以精准的刺击贯穿魔力护盾的薄弱点。" },
+    { k: "暗杀术 (B)", d: "精通各种下毒、偷袭、陷阱设置和一击毙命的技巧。正面战斗力不强，但只要条件允许，能越级击杀强敌。" },
+    { k: "弓术/射击 (A)", d: "弹无虚发的射手。不仅是现代枪械，即便使用古老的弓弩，也能将其威力发挥到极致。" },
+    { k: "骑乘 (A)", d: "除了幻兽和神兽等级，几乎所有现存的兽类或现代交通工具都能以极高的技巧驾驭。" },
+    { k: "魔力防御 (B)", d: "被动将魔力覆盖全身，能够减免大量物理和魔术伤害，等同于随时穿着一件无形的铠甲。" },
+    { k: "结界破坏者 (B)", d: "你的攻击（物理或魔术）带有破坏阵地和术式的特性。能够以暴力强行撕裂复杂的防御结界。" },
+    { k: "奇迹 (D)", d: "极小概率引发无法用魔术理论解释的现象。当你陷入绝境且Roll出大成功时，能强行扭转局势。" },
+    { k: "洗礼咏唱 (B)", d: "圣堂教会代行者的标配。通过神之言灵净化灵体和吸血鬼。对普通人无效，对死徒有致命杀伤力。" },
+    { k: "信仰的加护 (C)", d: "拥有坚定的宗教信仰。精神绝对不会被外道魔术扭曲，且在面对异端时身体能力会小幅上升。" },
+    { k: "圣言法术 (B)", d: "不属于魔术，而是借由祈祷降下的“秘迹”。擅长治愈绝症、驱散诅咒，是教会高级神职人员的象征。" },
+    { k: "极意·缩地 (A)", d: "缩地的极致。一步踏出，视觉上如同瞬间移动，能瞬间跨越几十米的距离突入敌人怀中。" },
+    { k: "极意·无明剑 (A)", d: "舍弃了视觉后练就的绝技。在极端的黑暗或被致盲状态下，剑术的威力与精准度反而会大幅提升。" },
+    { k: "极意·燕飞 (A)", d: "从不可思议的角度斩出的变幻之剑，专门用于破解敌人的防御架势和反击格挡。" },
+    { k: "礼装·死海文书残卷", d: "记载着神代末期知识的羊皮纸残片。携带时对天使和高级灵体有微弱的威慑力。" },
+    { k: "礼装·防弹法衣", d: "圣堂教会代行者的制式服装。表面编织了防护概念，连大口径狙击枪的子弹都能轻易弹开。" },
+    { k: "礼装·灰锁", d: "教会的异端审问官常用的拘束武装。能将触碰到的“罪人”的魔术回路强制锁死。" },
+    { k: "礼装·阿特拉斯的契约书", d: "拥有此物，你可以向阿特拉斯院提出一个不过分的请求（如鉴定古代兵器），他们必须履行。" },
+    { k: "礼装·苍崎的橘子", d: "一颗看似普通的橘子，吃下后能在一个小时内让你的魔术回路全开，无视痛觉。过后会虚脱三天。" },
+    { k: "礼装·卢恩石碑 (仿)", d: "刻有北欧原初卢恩的石块仿制品。只能使用一次，能释放出足以夷平一座山丘的魔力风暴。" },
+    { k: "礼装·概念摘出器", d: "时钟塔创造科的奇特发明。能将极小范围内的某种“概念”（如“湿润”、“热”）暂时吸走。" },
+    { k: "礼装·时间胶囊", d: "彷徨海流出的道具。能将自身或某件物品的时间倒流回10秒前，是逆转生死的极品保命道具。" },
+    { k: "礼装·魔术师的烟斗", d: "抽这根烟斗时，吐出的烟雾能够自动搜寻周围的陷阱和生命体，持续几分钟。" },
+    { k: "礼装·所罗门戒指 (赝品)", d: "能够让你暂时听懂并号令低阶的恶魔和灵体。但如果遇到高阶恶魔，会被反噬。" },
+    { k: "礼装·妖精之丝", d: "用妖精的头发编织的隐形斗篷。披上后不仅能遮断气息，连物理光线都能完全折射，实现隐身。" },
+    { k: "礼装·时钟塔正装", d: "代表高级魔术师身份的礼服。材质能大幅提升魔术抗性，并在协会内部获得极高的社交特权。" },
+    { k: "礼装·鲜血小瓶", d: "装有某位高阶死徒鲜血的瓶子。饮下可暂时获得超越人类的恢复力和怪力，但有极高的尸骨化风险。" },
+    { k: "礼装·替身护符 (玉藻)", d: "东洋产的咒术护符。在受到致命一击时，护符会化为你的模样替死，但面对大范围攻击无效。" },
+    { k: "礼装·龙牙兵之种", d: "随身携带的十几颗龙牙。播撒在地上并注入魔力后，能召唤出不知疲倦的骷髅兵为你作战。" },
+    { k: "礼装·记忆的香囊", d: "闻到香味的人，会不可避免地陷入一生中最美好或最痛苦的记忆回溯中，暂时失去对现实的感知。" },
+    { k: "礼装·裹尸布 (圣骸布异体)", d: "与基础圣骸布不同，这是一条能够包裹全身的长布。披上后能完全隔绝一切对魔力、诅咒的探知。" },
+    { k: "礼装·封印指定之匣", d: "一个异度空间的小盒子，能够强行将处于虚弱状态的魔物、灵体甚至魔术师封印在其中。" },
+    { k: "礼装·概念武装 (斩裂)", d: "极度锋利的短刀，并非斩断物理，而是斩断“魔力连接”。是专门用来破坏结界和解除使魔契约的武装。" },
+    { k: "礼装·恶魔契约书", d: "只要对方在上面签字或按下血手印，违背契约者将受到灵魂被撕裂的诅咒，连令咒也难以完全抵消。" },
+    { k: "思想魔术 (八卦)", d: "东方思想键纹的运用者。通过八卦阵列引发自然现象的共鸣，擅长改变地貌和天气。" },
+    { k: "炼丹术", d: "追求长生不老的东方炼金术。不擅长物质转化，但能炼制出各种永久性强化肉体或治愈暗疾的丹药。" },
+    { k: "降灵术 (英灵借体)", d: "极其危险的尝试。将自身作为容器，勉强降下某位英灵极小一部分的力量，失败则肉体崩溃。" },
+    { k: "妖精魔术", d: "并非控制妖精，而是向大自然中的妖精“借用”力量的魔术。效果极不稳定（全看妖精心情），但偶尔能引发奇迹。" },
+    { k: "宝石魔术 (芬恩派)", d: "不注重宝石的爆炸，而是利用宝石特有的光谱和折射率，施展幻觉、催眠和精神控制的美学魔术。" },
+    { k: "镜面界魔术", d: "能够通过镜子进入现实的倒影世界。在镜面界中发生的破坏不会影响现实，是绝佳的隐秘战场。" },
+    { k: "空间魔术 (转移)", d: "掌握了极小规模的空间转移。能在视距内进行短距离的瞬移，但每次都需要精确的坐标计算和庞大的魔力。" },
+    { k: "结界魔术 (固有结界残篇)", d: "你触及了心象风景具现化的边缘。虽然无法展开完整的固有结界，但能短暂让周围的物理法则发生小幅异变。" },
+    { k: "时间魔术 (停滞)", d: "时钟塔天体科的秘术。能让极小范围（如一个苹果、一个伤口）的时间陷入短暂的绝对静止。" },
+    { k: "灵魂干涉魔术", d: "能够直接对目标的灵魂进行“触碰”。虽然无法夺舍，但能借此探知对方的起源、本质或灵魂上的创伤。" },
+    { k: "蛊毒之术", d: "通过让复数毒虫相互吞噬，培养出极其凶恶的“蛊”。被蛊附身的人会成为你的傀儡或凄惨死去。" },
+    { k: "纸舞术", d: "阴阳道的一种。将普通的纸张折叠后赋予魔力，化为锐利的刀刃或成群飞舞的侦察使魔。" },
+    { k: "诅咒·丑时参拜", d: "极其古老且阴毒的诅咒。需要对方的头发或体液，连续七天在半夜钉草人。一旦完成，必死无疑，但极易被反噬。" },
+    { k: "诅咒·死相附体", d: "你的魔术能让敌人的“死期”提前。一旦被你的死相诅咒缠上，对手遭遇各种意外事故的概率会呈指数级上升。" },
+    { k: "灵肉剥离魔术", d: "专门针对附身者或降灵术的破解魔术。能强行将被附身的灵体或恶魔从肉体中抽离出来。" },
+    { k: "恶魔学", d: "你深入研究过所罗门七十二柱魔神及各种恶魔。知道如何与它们谈判、交易而不被立刻吞噬灵魂。" },
+    { k: "梦魇契约", d: "你与梦魇签订了契约。能够在梦境中自由穿梭，在对方的潜意识中植入暗示，或吸食他人的精神力。" },
+    { k: "影之魔术 (操作)", d: "能够将自己的影子实体化为触手或利刃进行攻击，也能潜入二维的阴影中移动，极具隐蔽性。" },
+    { k: "鲜血魔术", d: "以大量鲜血为代价的禁忌术式。能将血液化为沸腾的酸液、坚固的结晶盾牌或爆炸物。" },
+    { k: "咒体化", d: "主动让某种强大的诅咒寄宿在自己体内。虽然身体会异化并时刻承受痛苦，但能获得对应诅咒特性的诡异能力。" },
+    { k: "第八秘迹会成员", d: "你是专门负责回收圣遗物的教会组织成员。你拥有极高的搜查权限，以及面对任何魔术师都毫不退缩的狂热。" },
+    { k: "幸运 (A)", d: "你被幸运女神眷顾。即使闭着眼睛开枪也能打中敌人的要害，在绝境中总能遇到极其离谱的巧合来拯救你。" },
+];
+(function(){
+    const rollGridElement = document.getElementById('roll-grid');
+    const doRollButton = document.getElementById('do-roll');
+    const clearPicksButton = document.getElementById('clear-picks');
+    const pickCountElement = document.getElementById('pick-count');
+    const selectedPicks = new Set();
+    function renderRollCards(itemList) {
+        rollGridElement.innerHTML = "";
+        itemList.forEach(itemData => {
+            const cardElement = document.createElement("div");
+            cardElement.className = "roll-card";
+            cardElement.innerHTML = `
+                <div class="roll-card-title">${itemData.k}</div>
+                <div class="roll-card-desc">${itemData.d}</div>
+            `;
+            cardElement.addEventListener("click", () => {
+                if (cardElement.classList.contains("active")) {
+                    cardElement.classList.remove("active");
+                    selectedPicks.delete(itemData.k);
+                } else {
+                    if (selectedPicks.size >= 2) return;
+                    cardElement.classList.add("active");
+                    selectedPicks.add(itemData.k);
+                }
+                pickCountElement.textContent = selectedPicks.size;
+            });
+            rollGridElement.appendChild(cardElement);
+        });
+    }
+    function rollNewItems() {
+        const poolCopy = [...ROLL_POOL];
+        const resultList = [];
+        for (let i = 0; i < 10; i++) {
+            if(poolCopy.length === 0) break;
+            const randomIndex = Math.floor(Math.random() * poolCopy.length);
+            resultList.push(poolCopy.splice(randomIndex, 1)[0]);
+        }
+        selectedPicks.clear();
+        pickCountElement.textContent = "0";
+        renderRollCards(resultList);
+    }
+    doRollButton.addEventListener("click", rollNewItems);
+    clearPicksButton.addEventListener("click", () => {
+        selectedPicks.clear();
+        pickCountElement.textContent = "0";
+        rollGridElement.querySelectorAll(".roll-card.active").forEach(card => {
+            card.classList.remove("active");
+        });
+    });
+    rollNewItems();
+    window.__ROLL_EXPORT__ = () => ({
+        selected: [...selectedPicks],
+        custom: (document.getElementById('custom-talent').value || "").trim()
+    });
+})();
+(function(){
+    const profileOutput = document.getElementById("profile-merge");
+    const buildButton = document.getElementById("build-profile");
+    const copyButton = document.getElementById("copy-profile");
+    const randomDefaults = {
+        姓名: ["随机"],
+        起源: ["随机"],
+        性格: ["利己主义", "人善", "伪恶", "冷静沉着", "胆小", "傲娇"]
+    };
+    const getRandomItem = (array) => array[Math.floor(Math.random() * array.length)];
+    function getValue(id, defaultValues = null) {
+        const element = document.getElementById(id);
+        const value = element ? element.value.trim() : "";
+        if (value) {
+            return value;
+        }
+        return defaultValues ? getRandomItem(defaultValues) : "";
+    }
+    function getSelectedWorld() {
+        const checkedRadio = document.querySelector('input[name="entry-world"]:checked');
+        if (!checkedRadio) {
+            return "未选择";
+        }
+        if (checkedRadio.id === 'pick-custom') {
+            const customEntry = document.getElementById('custom-timeline-entry');
+            const customText = customEntry ? customEntry.value.trim() : "";
+            return customText ? `自定义: ${customText}` : "自定义 (未填写)";
+        } else {
+            const card = checkedRadio.closest('.timeline-card');
+            if (card) {
+                const title = card.querySelector('h4')?.textContent.trim() || "";
+                const description = card.querySelector('p')?.textContent.trim() || "";
+                return `【${title}】\n${description}`;
+            }
+            return checkedRadio.value; // Fallback
+        }
+    }
+    function buildProfileText() {
+        const profileData = {
+            姓名: getValue('p-name', randomDefaults.姓名),
+            性别: getValue('p-gender') || "未指定",
+            年龄: getValue('p-age') || "19",
+            外貌: getValue('p-look') || "普通，无明显特征",
+            体型: getValue('p-body') || "中等",
+            起源: getValue('p-origin', randomDefaults.起源),
+            '魔术回路·量': getValue('p-circuit-quantity'),
+            '魔术回路·质': getValue('p-circuit-quality'),
+            性格: getValue('p-persona', randomDefaults.性格),
+            魔术师准则: getValue('p-creed') || "明哲保身",
+            梦想: getValue('p-dream') || "平静地生活下去",
+            出身: getValue('p-birth') || "三流魔术家系末裔",
+        };
+        const entryPointText = getSelectedWorld();
+        const rollData = window.__ROLL_EXPORT__ ? window.__ROLL_EXPORT__() : { selected: [], custom: '' };
+        const selectedTalentKeys = rollData.selected || [];
+        const customTalentText = rollData.custom;
+        let lines = [];
+        lines.push("================= MAGUS PROFILE =================");
+        Object.entries(profileData).forEach(([key, value]) => lines.push(`${key}: ${value}`));
+        lines.push("-------------------------------------------------");
+        lines.push("世界切入点：");
+        lines.push(entryPointText);
+        lines.push("-------------------------------------------------");
+        lines.push("天赋/礼装/刻印：");
+        let talentsText = selectedTalentKeys.map(key => {
+            const talentObject = ROLL_POOL.find(t => t.k === key);
+            return talentObject ? `- 【${talentObject.k}】\n  ${talentObject.d}` : `- ${key}`;
+        }).join("\n\n");
+        if (customTalentText) {
+            if (talentsText) talentsText += "\n\n";
+            talentsText += `- 【自定义】\n  ${customTalentText}`;
+        }
+        if (!talentsText) {
+            lines.push("（未选择）");
+        } else {
+            lines.push(talentsText);
+        }
+        const notes = getValue('p-notes');
+        if (notes) {
+            lines.push("-------------------------------------------------");
+            lines.push("补充说明：\n" + notes);
+        }
+        lines.push("=================================================");
+        profileOutput.textContent = lines.join('\n');
+    }
+    if (buildButton) buildButton.addEventListener("click", buildProfileText);
+  if (copyButton) copyButton.addEventListener("click", () => {
+        if (!profileOutput.textContent.trim()) {
+            buildProfileText();
+        }
+        navigator.clipboard.writeText(profileOutput.textContent)
+            .then(() => alert("档案已复制到剪贴板！"))
+            .catch(err => {
+                try {
+                    const textArea = document.createElement('textarea');
+                    textArea.value = profileOutput.textContent;
+                    textArea.style.position = 'fixed';
+                    textArea.style.top = '0';
+                    textArea.style.left = '0';
+                    textArea.style.opacity = '0';
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+                    const successful = document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    if(successful) {
+                        alert("档案已复制到剪贴板！(兼容模式)");
+                    } else {
+                        alert("复制失败，请手动复制。");
+                    }
+                } catch (e) {
+                    alert("复制失败: " + e);
+                }
+            });
+    });
+})();
+const SERVANT_SKILL_POOL = [
+    { k: "对魔力 (B)", d: "将B级以下的魔术无效化。即使是大魔术、仪礼咒法等也难以对其造成伤害。" },
+    { k: "骑乘 (A)", d: "能娴熟地驾驭各种坐骑。只要是兽，就算是幻想种、神兽等级也可驾驭。" },
+    { k: "单独行动 (A)", d: "即使没有御主供给魔力也能停留在现世一周。是Archer职阶的常见技能。" },
+    { k: "气息遮断 (C)", d: "切断自身气息的技能，适合隐秘行动。C级时，在发起攻击的瞬间会被察觉。" },
+    { k: "阵地作成 (A)", d: "作为魔术师，创造出对自己有利的阵地“工房”的能力。A级可以建造出“神殿”级别的工房。" },
+    { k: "道具作成 (C)", d: "制作带有魔力的器具的能力。C级可以制作出用于侦察或简单攻击的魔术道具。" },
+    { k: "战斗续行 (A)", d: "顽强的生命力。只要不是受到决定性的致命伤，就能存活下来，即使身负重伤也能继续战斗。" },
+    { k: "心眼（真） (B)", d: "通过修行与锻炼培养出的洞察力。在绝境中也能冷静把握自身状况与敌人能力，并找出活路。" },
+    { k: "心眼（伪） (C)", d: "基于天生的才能，在战斗中预知危险的直觉。通过经验积累，可以看破敌人的攻击。" },
+    { k: "直感 (A)", d: "在战斗中，总是能“感觉”到对自己最有利的展开的能力。是一种接近未来视的第六感。" },
+    { k: "神性 (C)", d: "拥有神灵适性的证明。等级越高，越是物质性的神灵混合。会根据神话传说中的事迹产生各种效果。" },
+    { k: "领导力 (B)", d: "指挥军团的天生才能。B级足以领导一个国家，能提升友军的士气。" },
+    { k: "勇猛 (B)", d: "能将威压、混乱、迷惑之类的精神干涉无效化的能力。格斗战中，能让自己的攻击力得到提升。" },
+    { k: "怪力 (A)", d: "暂时性地增幅筋力。源于魔物或幻想种的特性，使用时会让你的一部分身体产生兽化特征。" },
+    { k: "魔力放出 (A)", d: "将武器或自身的肉体带上魔力，并瞬间放出。通过庞大的魔力来强化攻击与防御。" },
+    { k: "黄金律 (B)", d: "并非身体的黄金比例，而是指获得财运的宿命。B级足以成为大富翁。" },
+    { k: "重整旗鼓 (C)", d: "从战斗中脱离的能力。C级能够让不利的战况和负面状态重置。" },
+    { k: "无辜的怪物 (D)", d: "由于生前的传说被后世扭曲，导致自身的能力、形态也发生变化的技能。" },
+    { k: "千里眼 (C)", d: "超常的视觉能力。C级可以捕捉到远方或高速移动的目标，并进行一定程度的透视。" },
+    { k: "自我改造 (EX)", d: "将自身的肉体改造、融合其他生物的能力。EX级已经完全超脱了人类的范畴。" },
+    { k: "无穷的武练 (A+)", d: "在某个时代达到武艺巅峰的证明。心技体完全合一，无论在何种精神制约下都能发挥出万全的战斗能力。" },
+    { k: "避矢的加护 (B)", d: "对远距离攻击的防御。只要能捕捉到对手，就能用肉眼看清投掷道具并进行回避。" },
+    { k: "皇帝特权 (EX)", d: "持有者主张的本不应持有的技能，也能在短时间内获得。符合条件的技能包括骑乘、剑术、艺术、领导力、军略等。" },
+    { k: "星之开拓者 (EX)", d: "赋予给成为人类历史转折点的英雄的特殊技能。能将看似不可能的挑战化为可能。" },
+    { k: "信仰的加护 (A)", d: "仅由对单一宗教的虔诚信仰而产生的技能。虽名为加护，但并非来自神明的恩惠，而是源于自身的信念之力。" },
+    { k: "屠龙 (A)", d: "拥有屠龙传说的英雄所持有的技能。对龙种敌人拥有压倒性的攻击补正。" },
+    { k: "高速神言 (A)", d: "无需连接魔术回路，就能发动魔术的言语。A级能够不需咏唱发动大魔术。" },
+    { k: "符文 (B)", d: "持有北欧的魔术刻印“符文”的能力。通过组合不同的符文，可以发动各种魔术效果。" },
+    { k: "精神污染 (C)", d: "由于精神错乱，能够以高概率豁免精神系魔术。但等级过高将导致无法与他人正常沟通。" },
+    { k: "收藏家 (EX)", d: "取得更好品质的道具的才能。其财宝的数量，连英雄王本人都无法完全掌握。" },
+    { k: "吸血 (C)", d: "吸取他人的血液来补充自身魔力与体力的能力。是吸血种的代表性能力。" },
+    { k: "变化 (A)", d: "自由改变自身外形的能力，也被称为“变身”。A级可以完美模仿他人，甚至改变种族。" },
+    { k: "启示 (A)", d: "与“直感”同等的能力。直感是战斗中的第六感，启示则适用于所有关乎目标达成的事象。" },
+    { k: "军略 (B)", d: "在战场上活用战术的能力。并非一对一的战斗，而是在多人对多人的战场中把握战况的能力。" },
+    { k: "天性的肉体 (D)", d: "天生拥有作为生物的完美肉体。筋力参数会一直被视为A级，且锻炼不会导致体型变化。" },
+    { k: "贫者的见识 (A)", d: "能看穿对方性格和属性的眼力。因为不会被对方的辩解与欺瞒所迷惑，所以是优秀的人类观察能力。" },
+    { k: "拷问技术 (A)", d: "用于拷问的各种知识和技巧。能对精神脆弱的对手造成巨大的伤害补正。" },
+    { k: "魔眼 (A+)", d: "拥有超自然力量的眼睛。根据种类不同，拥有石化、魅惑、束缚、燃烧等各种效果。" },
+    { k: "投影魔术 (C)", d: "将脑海中的印象具现化为实物的魔术。C等级的投影物，其强度和真实度有限。" },
+    { k: "高速咏唱 (E)", d: "加快魔术咏唱速度的能力。现代魔术师的技巧，与高速神言有本质区别。" },
+    { k: "炼金术 (A)", d: "研究物质流转、变化的学问，能够制造出贤者之石等奇迹造物。" },
+    { k: "动物会话 (C)", d: "能与没有语言的动物进行沟通。因为只是传达简单的意思，所以无法命令对方。" },
+    { k: "透化 (B)", d: "融入周围环境，切断自身气息的能力。与“气息遮断”似是而非，更偏向于一种精神境界。" },
+    { k: "守护骑士 (A)", d: "为守护他人而战时，能暂时性大幅提升自身战斗力的技能。" },
+    { k: "魔境的智慧 (A+)", d: "超越人类、弑杀众神、征服魔境者所获得的深渊智慧。" },
+    { k: "鉴识眼 (B)", d: "对古董、艺术品等怀有很强执念的技能。对于宝具等神秘造物，有很高概率看破其真名。" },
+    { k: "弑神者 (B)", d: "拥有弑杀神灵事迹的英雄所持有的技能。对神性持有者有特殊的攻击加成。" },
+    { k: "天赋的睿智 (A)", d: "天生就拥有非凡的智慧。能发挥出除身体负荷、英雄专属技能外的几乎所有技能。" },
+    { k: "文明侵蚀 (EX)", d: "入侵并改造人造物的能力。能将握在手中的一切物品，改造为其概念中“最好”的形态。" },
+    { k: "人体掌握 (B)", d: "对人体构造的深刻理解。不论是治疗还是破坏，都能精确地找到人体的薄弱之处。" },
+{ "k": "对魔力 (B)", "d": "将B级以下的魔术无效化。即使是大魔术、仪礼咒法等也难以对其造成伤害。" },
+    { "k": "骑乘 (A)", "d": "能娴熟地驾驭各种坐骑。只要是兽，就算是幻想种、神兽等级也可驾驭。" },
+    { "k": "单独行动 (A)", "d": "即使没有御主供给魔力也能停留在现世一周。是Archer职阶的常见技能。" },
+    { "k": "气息遮断 (C)", "d": "切断自身气息的技能，适合隐秘行动。C级时，在发起攻击的瞬间会被察觉。" },
+    { "k": "阵地作成 (A)", "d": "作为魔术师，创造出对自己有利的阵地“工房”的能力。A级可以建造出“神殿”级别的工房。" },
+    { "k": "道具作成 (C)", "d": "制作带有魔力的器具的能力。C级可以制作出用于侦察或简单攻击的魔术道具。" },
+    { "k": "战斗续行 (A)", "d": "顽强的生命力。只要不是受到决定性的致命伤，就能存活下来，即使身负重伤也能继续战斗。" },
+    { "k": "心眼（真） (B)", "d": "通过修行与锻炼培养出的洞察力。在绝境中也能冷静把握自身状况与敌人能力，并找出活路。" },
+    { "k": "心眼（伪） (C)", "d": "基于天生的才能，在战斗中预知危险的直觉。通过经验积累，可以看破敌人的攻击。" },
+    { "k": "直感 (A)", "d": "在战斗中，总是能“感觉”到对自己最有利的展开的能力。是一种接近未来视的第六感。" },
+    { "k": "神性 (C)", "d": "拥有神灵适性的证明。等级越高，越是物质性的神灵混合。会根据神话传说中的事迹产生各种效果。" },
+    { "k": "领导力 (B)", "d": "指挥军团的天生才能。B级足以领导一个国家，能提升友军的士气。" },
+    { "k": "勇猛 (B)", "d": "能将威压、混乱、迷惑之类的精神干涉无效化的能力。格斗战中，能让自己的攻击力得到提升。" },
+    { "k": "怪力 (A)", "d": "暂时性地增幅筋力。源于魔物或幻想种的特性，使用时会让你的一部分身体产生兽化特征。" },
+    { "k": "魔力放出 (A)", "d": "将武器或自身的肉体带上魔力，并瞬间放出。通过庞大的魔力来强化攻击与防御。" },
+    { "k": "黄金律 (B)", "d": "并非身体的黄金比例，而是指获得财运的宿命。B级足以成为大富翁。" },
+    { "k": "重整旗鼓 (C)", "d": "从战斗中脱离的能力。C级能够让不利的战况和负面状态重置。" },
+    { "k": "无辜的怪物 (D)", "d": "由于生前的传说被后世扭曲，导致自身的能力、形态也发生变化的技能。" },
+    { "k": "千里眼 (C)", "d": "超常的视觉能力。C级可以捕捉到远方或高速移动的目标，并进行一定程度的透视。" },
+    { "k": "自我改造 (EX)", "d": "将自身的肉体改造、融合其他生物的能力。EX级已经完全超脱了人类的范畴。" },
+    { "k": "无穷的武练 (A+)", "d": "在某个时代达到武艺巅峰的证明。心技体完全合一，无论在何种精神制约下都能发挥出万全的战斗能力。" },
+    { "k": "避矢的加护 (B)", "d": "对远距离攻击的防御。只要能捕捉到对手，就能用肉眼看清投掷道具并进行回避。" },
+    { "k": "皇帝特权 (EX)", "d": "持有者主张的本不应持有的技能，也能在短时间内获得。符合条件的技能包括骑乘、剑术、艺术、领导力、军略等。" },
+    { "k": "星之开拓者 (EX)", "d": "赋予给成为人类历史转折点的英雄的特殊技能。能将看似不可能的挑战化为可能。" },
+    { "k": "信仰的加护 (A)", "d": "仅由对单一宗教的虔诚信仰而产生的技能。虽名为加护，但并非来自神明的恩惠，而是源于自身的信念之力。" },
+    { "k": "屠龙 (A)", "d": "拥有屠龙传说的英雄所持有的技能。对龙种敌人拥有压倒性的攻击补正。" },
+    { "k": "高速神言 (A)", "d": "无需连接魔术回路，就能发动魔术的言语。A级能够不需咏唱发动大魔术。" },
+    { "k": "符文 (B)", "d": "持有北欧的魔术刻印“符文”的能力。通过组合不同的符文，可以发动各种魔术效果。" },
+    { "k": "精神污染 (C)", "d": "由于精神错乱，能够以高概率豁免精神系魔术。但等级过高将导致无法与他人正常沟通。" },
+    { "k": "收藏家 (EX)", "d": "取得更好品质的道具的才能。其财宝的数量，连英雄王本人都无法完全掌握。" },
+    { "k": "吸血 (C)", "d": "吸取他人的血液来补充自身魔力与体力的能力。是吸血种的代表性能力。" },
+    { "k": "变化 (A)", "d": "自由改变自身外形的能力，也被称为“变身”。A级可以完美模仿他人，甚至改变种族。" },
+    { "k": "启示 (A)", "d": "与“直感”同等的能力。直感是战斗中的第六感，启示则适用于所有关乎目标达成的事象。" },
+    { "k": "军略 (B)", "d": "在战场上活用战术的能力。并非一对一的战斗，而是在多人对多人的战场中把握战况的能力。" },
+    { "k": "天性的肉体 (D)", "d": "天生拥有作为生物的完美肉体。筋力参数会一直被视为A级，且锻炼不会导致体型变化。" },
+    { "k": "贫者的见识 (A)", "d": "能看穿对方性格和属性的眼力。因为不会被对方的辩解与欺瞒所迷惑，所以是优秀的人类观察能力。" },
+    { "k": "拷问技术 (A)", "d": "用于拷问的各种知识和技巧。能对精神脆弱的对手造成巨大的伤害补正。" },
+    { "k": "魔眼 (A+)", "d": "拥有超自然力量的眼睛。根据种类不同，拥有石化、魅惑、束缚、燃烧等各种效果。" },
+    { "k": "投影魔术 (C)", "d": "将脑海中的印象具现化为实物的魔术。C等级的投影物，其强度和真实度有限。" },
+    { "k": "高速咏唱 (E)", "d": "加快魔术咏唱速度的能力。现代魔术师的技巧，与高速神言有本质区别。" },
+    { "k": "炼金术 (A)", "d": "研究物质流转、变化的学问，能够制造出贤者之石等奇迹造物。" },
+    { "k": "动物会话 (C)", "d": "能与没有语言的动物进行沟通。因为只是传达简单的意思，所以无法命令对方。" },
+    { "k": "透化 (B)", "d": "融入周围环境，切断自身气息的能力。与“气息遮断”似是而非，更偏向于一种精神境界。" },
+    { "k": "守护骑士 (A)", "d": "为守护他人而战时，能暂时性大幅提升自身战斗力的技能。" },
+    { "k": "魔境的智慧 (A+)", "d": "超越人类、弑杀众神、征服魔境者所获得的深渊智慧。" },
+    { "k": "鉴识眼 (B)", "d": "对古董、艺术品等怀有很强执念的技能。对于宝具等神秘造物，有很高概率看破其真名。" },
+    { "k": "弑神者 (B)", "d": "拥有弑杀神灵事迹的英雄所持有的技能。对神性持有者有特殊的攻击加成。" },
+    { "k": "天赋的睿智 (A)", "d": "天生就拥有非凡的智慧。能发挥出除身体负荷、英雄专属技能外的几乎所有技能。" },
+    { "k": "文明侵蚀 (EX)", "d": "入侵并改造人造物的能力。能将握在手中的一切物品，改造为其概念中“最好”的形态。" },
+    { "k": "人体掌握 (B)", "d": "对人体构造的深刻理解。不论是治疗还是破坏，都能精确地找到人体的薄弱之处。" },
+    { "k": "疯狂强化 (C)", "d": "以理性为代价，强化身体参数的技能。是Berserker职阶的常见特性。" },
+    { "k": "仕切り直し (A)", "d": "从战斗中脱离的能力。A级时，可以几乎完全重置战斗状态，甚至能摆脱束缚效果。" },
+    { "k": "无冠的武艺 (—)", "d": "因各种理由而未被世人认识到的武艺。在对手眼中，自己的剑、枪、弓、骑乘、神性等能力数值会比实际低上一级。真名解放时，此效果会消失。" },
+    { "k": "女神的神核 (EX)", "d": "表现与生俱来的完美女神的技能。包含神性，能维持精神与肉体的绝对性，使精神干涉无效化，身体也不会成长变化。" },
+    { "k": "处刑人 (A++)", "d": "作为“处刑者”的概念性技能。对被判定为“恶”或“罪人”的单位造成巨大特攻伤害。" },
+    { "k": "航海家 (A)", "d": "操纵被认定为“船”的交通工具的才能。由于是领导航海行为的领袖所拥有的技能，因此也对同行者的能力和幸运产生影响。" },
+    { "k": "煽动 (EX)", "d": "将言语巧妙地引导大众与民众的才能。EX级时，仅凭言语就能让一个国家走向毁灭。" },
+    { "k": "谍报 (A)", "d": "切断气息的亚种技能。无法完全切断气息，但能使其变得极难被察觉，除非运气极差。" },
+    { "k": "弑兽之者 (B)", "d": "在与“魔兽”、“幻兽”属性的敌人战斗时，获得攻击力加成。" },
+    { "k": "黄金律（体） (A)", "d": "天生拥有女神般完美的肉体，无论摄取多少卡路里体型都不会改变。带有微弱的魅惑效果。" },
+    { "k": "魔力放出（炎） (A)", "d": "将魔力附加在武器或肉体上，并使其带有火焰的属性。能进行爆发性的燃烧攻击。" },
+    { "k": "魔力放出（冰） (B)", "d": "将魔力附加在武器或肉体上，并使其带有冰雪的属性。可以冻结目标或降低其敏捷。" },
+    { "k": "死灵魔术 (B)", "d": "操纵尸体的魔术。B级时可以唤醒复数的尸体作为低级士兵，或与残留的灵体对话获取情报。" },
+    { "k": "杀戮技巧 (A)", "d": "作为杀人者的适应性。对“人类”属性的单位进行攻击时，获得显著的伤害补正。" },
+    { "k": "神秘杀手 (C)", "d": "针对“神秘”的特攻技能。对魔术师、幻想种等目标能发挥出更高的战斗力。" },
+    { "k": "宗和的心得 (B)", "d": "在同一战场中，即使与复数敌人交战，也能正确掌握敌我双方所有战斗人员的动态。是一种战场把握能力。" },
+    { "k": "艺术审美 (E-)", "d": "对艺术作品的执着。看到丑陋的东西会发作，但自己并没有艺术细胞。" },
+    { "k": "流电学 (B)", "d": "将生物电流变换为魔力的技能。可以积蓄并放出强力的电流。" },
+    { "k": "友谊的证明 (C)", "d": "使对手的敌意和杀气消散的技能。若对方无法通过精神豁免判定，则在短时间内无法对使用者发动攻击。" },
+    { "k": "伪神性 (B)", "d": "并非拥有神灵血脉，而是因信仰或事迹被后世奉为神明。拥有神性的部分效果，但也存在相应的弱点。" },
+    { "k": "王之创造者 (A)", "d": "识别并拥立王者资质之人的能力。被其选中的“王”将获得大幅度的能力加成。" },
+    { "k": "领地作成（海） (B)", "d": "阵地作成的亚种。能将一片水域化为自己的领地，在其中获得战斗优势并能操纵水流。" },
+    { "k": "泡沫之梦 (A)", "d": "由梦或幻想中诞生的存在的技能。能干涉他人认知，制造出难以分辨的幻觉。效果结束后，对象会认为“只是一场梦”。" },
+    { "k": "毒耐性 (B)", "d": "对毒的抵抗能力。B级可以无效化大部分常规毒素，但对强大的魔术或神性之毒效果有限。" },
+    { "k": "书库的知识 (C)", "d": "能访问生前所管理的特定大图书馆的知识。可以“回忆”起各种情报，但需要集中精神。" },
+    { "k": "医术 (A)", "d": "包含现代与古代的医疗知识。并非魔法治疗，而是通过外科手术或药物来治疗伤势，甚至能对从者的灵核进行稳定。" },
+    { "k": "与自然的对话 (A)", "d": "能与自然界的精灵（树木、河流、风）沟通。可以请求它们提供帮助，例如制造障碍或提供情报。" },
+    { "k": "艺术看破 (A)", "d": "鉴识眼的亚种。若敌人的宝具拥有“艺术”属性，则有极高概率直接看破其真名与能力。" },
+    { "k": "护国之鬼将 (A)", "d": "为守护国家、领土而战时发动的技能。自身参数得到提升，并获得一定程度的伤害减免。" },
+    { "k": "魔女术 (C)", "d": "使用欧洲传承的诅咒和巫术。主要用于削弱敌人、招来厄运或造成持续性的微小伤害。" },
+    { "k": "圣者的恩惠 (B)", "d": "圣人所持有的技能。可以制作“圣水”，施行治愈轻伤等小型奇迹，并对恶魔、不死生物有防御效果。" },
+    { "k": "虚饰的魅力 (A+)", "d": "能将谎言说成真理的能力。是一种高等的精神干涉，不仅能欺骗人类，甚至能在小范围内欺骗世界，使幻术获得物理实体。" },
+    { "k": "自我回复（魔力） (B)", "d": "只要还存活，体内的魔力就会源源不绝地涌出。B级时，每回合都能恢复一定量的魔力。" },
+    { "k": "信息抹消 (B)", "d": "战斗结束后，有关自身能力、外貌、真名的情报会从目击者的记忆和记录中消失。" },
+    { "k": "召唤术 (B)", "d": "作为魔术师，召唤并使役魔兽或低阶精灵的能力。等级决定了所能召唤生物的强度与数量。" },
+    { "k": "太阳的加护 (B)", "d": "与太阳相关的英雄所持有的加护。在日间，自身的能力会得到强化，于正午达到顶峰，在夜晚则会弱化。" },
+    { "k": "巨兽狩猎 (A)", "d": "拥有狩猎巨大生物经验的证明。对“巨大”及“超巨大”属性的敌人造成显著的伤害加成。" },
+    { "k": "原初的符文 (—)", "d": "持有由大神奥丁授予的、神代时期的卢恩文字。其威力与现代魔术师所使用的符文有着本质的区别。" },
+    { "k": "撼地咆哮 (C)", "d": "注入魔力的吼声。能通过声波造成物理性破坏，并作为精神攻击引发对手的恐惧。" },
+    { "k": "影之灯笼 (B)", "d": "间谍或刺客的技能。能操纵影子，用于隐藏身形、制造分身或束缚敌人。" },
+    { "k": "命运的再会 (C)", "d": "受命运束缚的技能。注定会与和自身传说相关的特定人物或物品相遇，此技能会引导其行动以促成会面。" },
+    { "k": "骑龙 (A+)", "d": "骑乘技能的顶点之一。即便是龙种，只要有意愿，也能驯服并驾驭。" },
+    { "k": "制毒 (B)", "d": "精通制作各种毒药的技艺。从速效的神经毒素到缓慢的魔术诅咒都能制作。" },
+    { "k": "圣骸布 (B)", "d": "圣人所持有的概念性防御。再现了圣骸布的守护之力，对诅咒、毒素和不洁攻击有很高的抗性。" },
+    - { "k": "狂化 (A)", "d": "以牺牲战术思考能力为代价，强化身体能力的技能。与疯狂强化不同，通常可以凭意志发动和解除，但效果稍弱。" },
+    { "k": "暴食 (D)", "d": "能吞食几乎所有物质（有机或无机）并将其转化为魔力的能力。转换效率低下，但可作为紧急的魔力补充手段。" },
+    { "k": "开拓精神 (B)", "d": "在未知道路上开辟前进道路的能力。在探索未知领域或“初次挑战某事”时获得加成。" },
+    { "k": "锻冶的加护 (A)", "d": "锻冶之神所赐予的祝福。对所有金属和材料都有直观的理解，并能为自己打造的物品附加强大的魔力属性。" },
+    { "k": "千夜一夜谭 (EX)", "d": "通过讲述引人入胜的故事来拖延时间的能力。只要故事在继续且听众被吸引，针对说书人的敌对行为就会在概念上被延迟甚至阻止。" },
+    { "k": "神谕 (A)", "d": "接收并解读神之预言的能力。可以提供隐晦但准确的未来景象，但对使用者负担很大。" },
+    { "k": "不动心 (B)", "d": "不受诱惑、恐惧和混乱影响的坚定精神。意志如山，使其在混乱的战况中成为可靠的支柱。" },
+    { "k": "魔力放出（水） (C)", "d": "将魔力附加在攻击上，使其带有水的属性。可以进行高压冲击或制造湿滑的地面。" },
+    { "k": "兵法 (A+)", "d": "超越“军略”的、对战争艺术的极致理解。能制定近乎完美的作战计划，并在宏观尺度上预测敌军动向。" },
+    { "k": "盗贼的技艺 (B)", "d": "盗窃大师的技能。包含开锁、陷阱解除和无声移动。在“偷窃”物品时有加成，特定条件下甚至能偷走运气或低级宝具。" },
+    { "k": "反英雄 (B)", "d": "与“正统英雄”或守序善良阵营的对手战斗时，自身参数得到提升的技能。" },
+    { "k": "自然之子 (A+)", "d": "被自然本身所钟爱的存在。能在任何自然地形中不受阻碍地移动，并能从大地直接获取魔力。动物会自然亲近并可能提供帮助。" },
+    { "k": "造型 (C)", "d": "能像捏黏土一样塑造泥土和岩石的能力。可用于制造魔像、构筑墙壁或改变地形。" },
+    { "k": "丛林法则 (A)", "d": "“适者生存”概念的具现化。在无外力干涉的一对一决斗中，使用者会持续获得优势，而对手会随时间被削弱。" },
+    { "k": "王之守护 (B)", "d": "王室护卫的技能。在守护被指定的“王”时，所有参数获得提升。" },
+    { "k": "离间之咒 (B)", "d": "强大的诅咒。可以在短时间内切断御主与从者之间，或从者与其宝具之间的联系。" },
+    { "k": "猎人的直觉 (B)", "d": "能跨越极远距离追踪目标的能力，即使对方使用隐匿手段也难以摆脱。一旦“标记”了目标，就能大致感知其方向和状态。" },
+    { "k": "殉教者之魂 (EX)", "d": "为信念而死者所拥有的技能。在死亡时，可以释放出强大的广域效果，例如对友军的大范围治愈或对敌人的毁灭性诅咒。" },
+    { "k": "梦境漫步 (B)", "d": "进入他人梦境的能力。可用于谍报、传递信息，或通过制造噩梦进行精神攻击。" },
+    { "k": "王国之盾 (A+)", "d": "王国最强守护者的概念技能。在自己发誓守护的土地（或自己宣布的领地）边界内，防御力会被极大放大，甚至能抵挡对城宝具。" },
+    { "k": "奇迹 (D)", "d": "通过纯粹的幸运和神之干预使不可能成为可能的技能。概率极低，但在关键时刻能引发真正的奇迹。" },
+    { "k": "因果报应 (B)", "d": "扭曲命运的技能。敌人对自身的攻击有一定概率以讽刺性的方式反弹回其自身。" },
+    { "k": "狂信 (C)", "d": "对某项事业或某个人的狂热奉献。能抵抗精神干涉，并为“战斗续行”提供加成，但会使视野变窄，容易陷入战术欺骗。" },
+    { "k": "完全なる形 (A)", "d": "达到肉体巅峰的武术家所拥有的技能。能做出超越常人极限的杂技般、不可预测的动作。赋予高度的敏捷和回避能力。" },
+    { "k": "咒术 (A)", "d": "对世界各地多种诅咒形式的精通。与“魔女术”不同，这是一种更广泛、更学术的理解，允许使用者即时创造出新的复杂诅咒。" },
+    { "k": "伪典记录 (A)", "d": "伪造文书和制造虚假情报，并使其被他人、甚至在有限程度上被圣杯信息系统等接受为“真实”的能力。是间谍和伪造者的技能。" },
+    { "k": "堕天之魔 (A+)", "d": "从神格堕落的神灵所拥有的技能。保留了部分原有的神性权能，但被扭曲为恶魔的形式。赋予对特定负面概念（如绝望、嫉妒）的支配力。" },
+    { "k": "地缚灵的智慧 (B)", "d": "作为幽灵或守护灵被束缚在特定地点而获得的知识。在自己的领地内战斗时能获得巨大的优势，如同主场作战。" },
+    { "k": "圆桌的誓约 (C)", "d": "圆桌骑士们共享的技能。与其他拥有此技能的骑士并肩作战时，参数会得到小幅提升，并且能更好地协同行动。" },
+    { "k": "终焉之美学 (B)", "d": "在死亡瞬间发现独特美感的感性。使用者越接近自身毁灭，力量就越强大，其最后一击保证既华丽又致命。" },
+    { "k": "占卜 (C)", "d": "使用塔罗牌、占星术或水晶球等多种方法预测未来的能力。不如“千里眼”或“启示”精确，但能提供有用的暗示和警告。" },
+    { "k": "变貌 (B)", "d": "改变身体特征的能力，但与“变化”不同，通常是不可逆或半永久性的改变，以适应特定环境或战斗风格。" },
+    { "k": "威压 (B)", "d": "通过气势压倒对手的能力。对于精神薄弱的对手，能使其陷入恐惧、僵直状态，从而在战斗中取得优势。" },
+    { "k": "直死之魔眼 (EX)", "d": "能够看到万物“死”的究极魔眼。不是看到未来，而是看到事物本身存在的终结。被其斩断的“死线”或刺穿的“死点”将导致对象不可逆转的毁灭。" },
+    { "k": "归还的天才 (A)", "d": "在任何绝境下都能生还的才能。无论被放逐到多远的地方，或是陷入多深的迷宫，最终都能找到回归的道路。" },
+    { "k": "神之声 (B)", "d": "能听到神明或世界的声音，从而获得指引的技能。与“启示”相似，但内容更为直接，有时会以命令的形式出现。" },
+    { "k": "不死性 (A)", "d": "除非满足特定的条件（如破坏灵核、使用特定概念的宝具），否则肉体即使被完全摧毁也能再生的能力。" },
+    { "k": "对肃正防御 (A)", "d": "对“肃正”——即世界本身进行的修正或剪定行为——的防御。持有此技能者难以被世界的抑制力所排除。" },
+    { "k": "概念改良 (B)", "d": "通过理解事物的核心“概念”并用魔力加以强化，从而“改良”物品的能力。能将一把普通长剑暂时提升为低等级的魔剑。" },
+    { "k": "兽之权能 (A)", "d": "作为与人类史为敌的“兽(Beast)”所拥有的权能。其具体效果因兽的象征而异，通常是对人类或文明造成巨大伤害的特攻。" },
+    { "k": "对人理 (D)", "d": "对“人理奠基”这一概念的特攻。对守护人理的从者或与人理存续相关的存在能发挥出更高的效果。" },
+    { "k": "演技 (B)", "d": "并非通过魔术，而是纯粹依靠演技来欺骗他人的能力。B级时，足以让大部分人相信其扮演的角色。" },
+    { "k": "王的随从 (C)", "d": "作为王的忠实随从，在王（御主或其他从者）的附近时，自身能力会得到提升，并能代为承受一部分伤害。" },
+    { "k": "身无长物 (E)", "d": "因为生前过于贫穷而产生的技能。几乎不会成为偷窃或强夺的目标，因为大家都下意识地认为他/她什么都没有。" },
+    { "k": "大复合 (EX)", "d": "能将多种不相关的技能或宝具效果进行复合，创造出全新效果的特殊技能。是某些顶级魔术师或神灵才拥有的能力。" },
+    { "k": "天命的霸道 (A)", "d": "天生就注定要成为统治者的命运。其言行会自动获得“正确性”，使周围的人不自觉地服从和协助。是一种高级的领导力。" },
+    { "k": "幻想的具现 (C)", "d": "将自己的幻想和妄想在小范围内具现化的能力。与“投影魔术”不同，其产物更加不稳定，但创造自由度更高。" },
+    { "k": "终末的记录者 (B)", "d": "作为某个时代或文明终结的见证者所拥有的技能。对已灭绝文明的知识有深刻理解，并能对“终结”这一概念产生干涉。" },
+    { "k": "百般武艺 (C)", "d": "掌握多种武器和格斗技巧的证明。虽然样样通，但可能样样不精。在无法使用主武器时也能保持一定的战斗力。" },
+    { "k": "守护的誓约 (A)", "d": "立下守护某个对象的誓言后发动的技能。只要守护对象安全，自身就会获得强大的防御加成和伤害减免。" },
+    { "k": "真名看破 (B)", "d": "与自己有过因缘的英灵，在相遇时有很高概率直接看破其真名。等级越高，判定范围越广。" },
+    { "k": "天象操作 (C)", "d": "在小范围内改变天气的能力。C级可以呼风唤雨、制造浓雾，但无法引发大规模的自然灾害。" },
+    { "k": "神之鞭 (A)", "d": "作为“神明降下的灾厄”的具现。对拥有“文明”或“建筑”属性的目标有特攻效果，破坏力极大。" },
+    { "k": "迷宫建造 (B)", "d": "创造出物理或概念性迷宫的能力。B级时能建造出结构复杂、带有魔术陷阱的实体迷宫。" },
+    { "k": "对王特权 (B)", "d": "对持有“王”属性的敌人时，自身所有判定都会获得优势。是弑君者或反抗暴政的英雄所拥有的技能。" },
+    { "k": "怨念缠身 (D)", "d": "因生前的行为而招致大量怨念。这些怨念会形成一种负面气场，降低周围人的幸运，但有时也能作为出其不意的精神攻击。" },
+    { "k": "博闻强记 (A)", "d": "拥有过目不忘的记忆力。任何知识、情报一旦获知便不会忘记，能在瞬间回忆起所有细节。" },
+    { "k": "第六感 (B)", "d": "非战斗性的危险预知能力。能感知到针对自身的恶意、阴谋或即将到来的灾难。" },
+    { "k": "藏身于影 (A)", "d": "气息遮断的上位技能。不仅能切断气息，还能利用阴影进行空间跳跃，实现完美的潜入与暗杀。" }
+];
+(function(){
+    const rollGrid = document.getElementById('servant-skill-grid');
+    const doRollBtn = document.getElementById('do-servant-roll');
+    const clearPicksBtn = document.getElementById('clear-servant-picks');
+    const pickCountEl = document.getElementById('servant-pick-count');
+    const selectedSkills = new Set();
+    function renderSkillCards(items) {
+        if (!rollGrid) return;
+        rollGrid.innerHTML = "";
+        items.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "roll-card";
+            card.innerHTML = `<div class="roll-card-title">${item.k}</div><div class="roll-card-desc">${item.d}</div>`;
+            card.addEventListener("click", () => {
+                if (card.classList.contains("active")) {
+                    card.classList.remove("active");
+                    selectedSkills.delete(item.k);
+                } else {
+                    if (selectedSkills.size >= 3) return;
+                    card.classList.add("active");
+                    selectedSkills.add(item.k);
+                }
+                pickCountEl.textContent = selectedSkills.size;
+            });
+            rollGrid.appendChild(card);
+        });
+    }
+    function rollNewSkills() {
+        const pool = [...SERVANT_SKILL_POOL];
+        const results = [];
+        for (let i = 0; i < 10 && pool.length > 0; i++) {
+            const index = Math.floor(Math.random() * pool.length);
+            results.push(pool.splice(index, 1)[0]);
+        }
+        selectedSkills.clear();
+        pickCountEl.textContent = "0";
+        renderSkillCards(results);
+    }
+    if (doRollBtn) doRollBtn.addEventListener("click", rollNewSkills);
+    if (clearPicksBtn) clearPicksBtn.addEventListener("click", () => {
+        selectedSkills.clear();
+        pickCountEl.textContent = "0";
+        rollGrid.querySelectorAll(".roll-card.active").forEach(c => c.classList.remove("active"));
+        alert("已选技能已清空。");
+    });
+    rollNewSkills();
+    window.__SERVANT_ROLL_EXPORT__ = () => ({
+        selected: [...selectedSkills]
+    });
+})();
+(function(){
+    const outputEl = document.getElementById("servant-profile-merge");
+    const buildBtn = document.getElementById("build-servant-profile");
+    const copyBtn = document.getElementById("copy-servant-profile");
+    function getVal(id) { return (document.getElementById(id)?.value || "").trim(); }
+    function getSelectedServantWorld() {
+        const checkedRadio = document.querySelector('input[name="servant-entry-world"]:checked');
+        if (!checkedRadio) {
+            return "（未选择）";
+        }
+        const card = checkedRadio.closest('.timeline-card');
+        if (card) {
+            const title = card.querySelector('h4')?.textContent.trim() || "";
+            const description = card.querySelector('p')?.textContent.trim() || "";
+            return `【${title}】\n${description}`;
+        }
+        return checkedRadio.value; // Fallback
+    }
+    function buildServantProfileText() {
+        if (!outputEl) return;
+        const entryPointText = getSelectedServantWorld();
+        const info = {
+            "职阶": getVal('s-class') || "Saber",
+            "御主": getVal('s-master') || "（待定）",
+            "真名": getVal('s-name') || "阿尔托莉雅·潘德拉贡",
+            "性别": getVal('s-gender') || "女",
+            "身高/体重": getVal('s-height-weight') || "154cm / 42kg",
+            "属性": getVal('s-alignment') || "秩序·善",
+            "样貌": getVal('s-appearance') || "（未填写）",
+            "性格": getVal('s-personality') || "（未填写）",
+            "武器": getVal('s-weapon-type') || "（未填写）"
+        };
+        const originStory = getVal('s-origin-story') || "【让AI自由发挥】";
+        const params = {
+            "筋力": getVal('s-param-str'), "耐久": getVal('s-param-end'),
+            "敏捷": getVal('s-param-agi'), "魔力": getVal('s-param-man'),
+            "幸運": getVal('s-param-luc'), "宝具": getVal('s-param-np')
+        };
+        const skillData = window.__SERVANT_ROLL_EXPORT__ ? window.__SERVANT_ROLL_EXPORT__() : { selected: [] };
+        const skillsFromGrid = skillData.selected || [];
+        const customSkills = [];
+        const customSkillName = getVal('custom-servant-skill-name');
+        const customSkillDesc = getVal('custom-servant-skill-desc');
+        if (customSkillName && customSkillDesc) {
+            customSkills.push({ k: customSkillName, d: customSkillDesc });
+        }
+        const np1 = { name: getVal('s-np1-name'), rank: getVal('s-np1-rank'), type: getVal('s-np1-type'), desc: getVal('s-np1-desc') };
+        const np2 = { name: getVal('s-np2-name'), rank: getVal('s-np2-rank'), type: getVal('s-np2-type'), desc: getVal('s-np2-desc') };
+        let lines = [];
+        lines.push("================ SERVANT STATUS ================");
+        Object.entries(info).forEach(([k, v]) => lines.push(`${k}: ${v}`));
+        lines.push("------------------------------------------------");
+        lines.push("【时间切入点】");
+        lines.push(entryPointText);
+        lines.push("------------------------------------------------");
+        lines.push("【出身/传说】");
+        lines.push(originStory);
+        lines.push("------------------------------------------------");
+        lines.push("【能力值】");
+        let paramLines = [];
+        Object.entries(params).forEach(([k, v]) => paramLines.push(`${k}: ${v}`));
+        lines.push(paramLines.join(" | "));
+        lines.push("------------------------------------------------");
+        lines.push("【职阶/保有技能】");
+        let hasSkills = false;
+        if (skillsFromGrid.length > 0) {
+            hasSkills = true;
+            skillsFromGrid.forEach(skillKey => {
+                const skillObj = SERVANT_SKILL_POOL.find(s => s.k === skillKey);
+                lines.push(`- ${skillObj.k}\n  ${skillObj.d}`);
+            });
+        }
+        if (customSkills.length > 0) {
+            hasSkills = true;
+            if (skillsFromGrid.length > 0) lines.push(""); 
+            customSkills.forEach(skill => {
+                lines.push(`- ${skill.k} [自定义]\n  ${skill.d}`);
+            });
+        }
+        if (!hasSkills) {
+            lines.push("（未选择或添加技能）");
+        }
+        lines.push("------------------------------------------------");
+        lines.push("【宝具】");
+        if (np1.name) {
+            lines.push(`◆ ${np1.name}`);
+            lines.push(`  等级: ${np1.rank || '?'}\n  种类: ${np1.type || '?'}\n  ${np1.desc || '（无描述）'}`);
+        } else {
+            lines.push("（未登录宝具）");
+        }
+        if (np2.name) {
+            lines.push(`\n◆ ${np2.name}`);
+            lines.push(`  等级: ${np2.rank || '?'}\n  种类: ${np2.type || '?'}\n  ${np2.desc || '（无描述）'}`);
+        }
+        lines.push("=================================================");
+        outputEl.textContent = lines.join('\n');
+    }
+    if (buildBtn) buildBtn.addEventListener("click", buildServantProfileText);
+   if (copyBtn) copyBtn.addEventListener("click", () => {
+        if (!outputEl.textContent.trim()) buildServantProfileText();
+        navigator.clipboard.writeText(outputEl.textContent)
+            .then(() => alert("英灵档案已复制到剪贴板！"))
+            .catch(err => {
+                try {
+                    const textArea = document.createElement('textarea');
+                    textArea.value = outputEl.textContent;
+                    textArea.style.position = 'fixed';
+                    textArea.style.top = '0';
+                    textArea.style.left = '0';
+                    textArea.style.opacity = '0';
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+                    const successful = document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    if(successful) {
+                         alert("英灵档案已复制到剪贴板！(兼容模式)");
+                    } else {
+                        alert("复制失败，请手动复制。");
+                    }
+                } catch (e) {
+                    alert("复制失败: " + e);
+                }
+            });
+    });
+})();
+(function(){const e=document.getElementById("bgm"),t=document.getElementById("bgm-btn");if(e&&t){function n(e){t.textContent=e?"🔊 BGM":"🔈 BGM",t.style.color=e?"var(--accent-cyan)":"var(--text-secondary)"}function o(){e.volume=1,e.play().then(()=>n(!0)).catch(()=>{n(!1);const t=()=>{e.play().then(()=>n(!0)).catch(()=>{}).finally(o)},o=()=>{document.removeEventListener("pointerdown",t,!0),document.removeEventListener("keydown",t,!0)};document.addEventListener("pointerdown",t,!0),document.addEventListener("keydown",t,!0)})}window.addEventListener("load",o),t.addEventListener("click",()=>{e.paused?e.play().then(()=>n(!0)).catch(()=>n(!1)):(e.pause(),n(!1))})}})();
+</script>
+<script src="./frontend-bridge.js"></script>
+</body>
+</html>
