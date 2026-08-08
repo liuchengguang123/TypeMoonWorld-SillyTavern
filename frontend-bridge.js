@@ -46,17 +46,7 @@
     }
 
     function validateAge(kind) {
-        if (kind !== 'magus') return true;
-        const input = document.getElementById('p-age');
-        const raw = input?.value.trim() || '';
-        const value = Number(raw);
-        const valid = !raw || (Number.isInteger(value) && value >= 18);
-        input?.classList.toggle('tm-extension-invalid', !valid);
-        if (!valid) {
-            input.focus();
-            setStatus(kind, '年龄必须为空或为 18 岁以上的整数；操作已停止。');
-        }
-        return valid;
+        return true;
     }
 
     function setStatus(kind, text) {
@@ -210,10 +200,8 @@
 
         const age = document.getElementById('p-age');
         if (age) {
-            age.type = 'number';
-            age.min = '18';
-            age.step = '1';
-            age.placeholder = '18 岁以上；留空则采用 19';
+            age.type = 'text';
+            age.placeholder = '可填写任意年龄或年龄描述；留空则采用 19';
         }
 
         const magusSection = document.getElementById('profile');
