@@ -1,0 +1,23 @@
+name: Extension verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check index.js
+          node --check format-guard.js
+      - name: Verify manifest and bundled card
+        run: |
+          node -e "const fs=require('fs');const m=JSON.parse(fs.readFileSync('manifest.json','utf8'));if(m.js!=='index.js'||m.css!=='style.css'||!String(m.version).startsWith('1.2.'))throw Error('invalid manifest')"
+          test $(stat -c%s assets/fate_type_moon_world_v3.png) -gt 1000000
